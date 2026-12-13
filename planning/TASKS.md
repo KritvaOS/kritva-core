@@ -281,6 +281,19 @@ R09 Release Gate
 ```
 
 
+## KF-CORE-R11 — Platform Security Contract, Interface Only (Design Phase, Proposed)
+
+Program row `PROPOSED-NEW-CORE-004`; kritva-program D-232 authorizes the design phase only. The planning package is [planning/milestones/KF-CORE-R11/](milestones/KF-CORE-R11/README.md). No task below is created or started until the Owner approves the design record and the acceptance criteria.
+
+| ID | Task | Primary Area | Status | Primary Commit |
+|---|---|---|---|---|
+| KF-CORE-R11-001 | Security contract types and verifier interface headers | security | PROPOSED | n/a |
+| KF-CORE-R11-002 | Language-neutral specification and JSON Schema | docs/security | PROPOSED | n/a |
+| KF-CORE-R11-003 | Test vectors and contract tests | tests/security | PROPOSED | n/a |
+| KF-CORE-R11-004 | API documentation, inventory, surface snapshot, compatibility and traceability | docs/api | PROPOSED | n/a |
+| KF-CORE-R11-005 | Security architecture review and SD-R11 decisions | docs/security | PROPOSED | n/a |
+| KF-CORE-R11-006 | Full validation and release candidate | integration/validation | PROPOSED | n/a |
+
 ## KF-CORE-R10 — Core 1.0 API Maturity & Compatibility Foundation (Released)
 
 | ID | Task | Primary Area | Status | Est. Effort |

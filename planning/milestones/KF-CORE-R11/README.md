@@ -1,0 +1,31 @@
+# KF-CORE-R11 — Planning Package
+
+## Milestone
+
+**KF-CORE-R11 — Platform Security Contract (Interface Only)**
+
+## State
+
+DESIGN PHASE — PROPOSED. kritva-program D-232 registers the program row `PROPOSED-NEW-CORE-004` and authorizes the design phase only. Nothing in this package authorizes a header, source file, test, schema or release. Implementation starts only after the Owner approves the design record (`R11_DESIGN_CONSULT.md`) and the proposed acceptance criteria (`R11_ACCEPTANCE_CRITERIA.md`) in a separate decision.
+
+## Package Contents
+
+- `MILESTONE.md` — objective, scope, exclusions, gates and release target.
+- `R11_DESIGN_CONSULT.md` — the design record: architecture questions and proposed decisions, with the questions left for the Security Owner.
+- `R11_SECURITY_ARCHITECTURE.md` — security classification, trust boundaries and threats to assess.
+- `R11_ACCEPTANCE_CRITERIA.md` — proposed acceptance criteria and the R11 exit conditions.
+- `REQUIREMENTS_PROPOSAL.md` — proposed requirement IDs.
+- `TASK_MANIFEST.md` — proposed task order and estimates.
+
+Later packages (`R11_SCOPE_CONFIRMATION.md`, `R11_API_COMPATIBILITY_REVIEW.md`, `R11_SECURITY_REVIEW.md`, `R11_INTEGRATION_FREEZE.md`, `R11_RELEASE_GATE.md` and `tasks/`) are created when their gate is reached, as in KF-CORE-R10.
+
+## Architectural Position
+
+R1.1 adds a technology-neutral, interface-only security contract to Core. Core defines the shared vocabulary and a verifier interface; platform adapters supply the mechanism; each consuming capability keeps its own authorization decisions. It is the separate architecture decision that `docs/security/SECURITY_DECISIONS.md` SD-R09-07 and SD-R10-05 require for anything security-related, scoped to an interface, and it introduces no security mechanism.
+
+## Sources
+
+- kritva-program `v2/DECISIONS.md`: D-228 (architecture direction, gap AG-10), D-230 (home of the security boundary), D-232 (this design phase).
+- kritva-program `v2/proposals/ARCHITECTURE_GAP_CLOSURE_v1.1.md` section 10.
+- kritva-motion `contract/MOTION_CONTRACT.md` section 16 (PROVISIONAL); kritva-skill `contract/SKILL_CONTRACT.md` sections 5.1 and 6.1 (PROVISIONAL); kritva-mind `contract/SEMANTICS.md` section 1 (cancellation authority).
+- This repository: `docs/security/SECURITY_ARCHITECTURE.md`, `SECURITY_DECISIONS.md`, `TRUST_BOUNDARIES.md`, `THREAT_MODEL.md`; `docs/architecture/BOUNDARIES.md`; `include/kritva/core/platform/`.
