@@ -17,14 +17,15 @@ Mind / Motion
     ↓
 Sense
     ↓
-Kritva Core
-    ↓
-Hardware Abstraction
+Hardware Abstraction and platform adapters
     ↓
 Nexus / Edge
+
+Kritva Core: the foundation that every layer above builds on.
+Each layer depends on Core; Core depends on none of them.
 ```
 
-Core defines reusable software contracts. It does not own physical hardware implementation.
+Core defines reusable software contracts, including the platform-service contracts (scheduler, clock, timer, watchdog) that platform adapters implement. It does not own physical hardware implementation, the hardware abstraction or drivers: the device and endpoint abstraction lives in kritvaos-community (KOS-I3) and builds on Core, and concrete drivers live in device-family repositories (kritva-program D-229). The ownership list is in [docs/architecture/BOUNDARIES.md](docs/architecture/BOUNDARIES.md).
 
 ## 3. Core Foundation
 
