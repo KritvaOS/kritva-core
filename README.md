@@ -179,7 +179,7 @@ CI runs six separate workflows (below). `make check` is the local pre-PR command
 | `Kritva Core CI` (`kritva-core-ci.yml`) | every push; pull requests | CMake configure (Debug), build, `ctest --output-on-failure` |
 | `source-header-check` | every push; pull requests | `python3 scripts/lint/check_source_headers.py --mode tracked --strict` |
 | `status-report` | every push; pull requests | four distinct steps: the status generator tests, `gen_status.py --check-facts`, the vendored schema checksum, and validation of `status/status.json` against schema 2.0 (installs `jsonschema`) |
-| `commit-message-check` | pull requests | the unit tests of both commit checkers, then `check_commit_messages.py` on the commits in the pull request (rejects session trailers and links) and `check_commit_format.py` on the same commits (the D-053 form; blocking since D-061) |
+| `commit-message-check` | pull requests | the unit tests of both commit checkers, then `check_commit_messages.py` on the commits in the pull request (rejects session trailers and links) and `check_commit_format.py` on the same commits (the D-053 form; blocking since D-061); then the self-test of `scripts/vendor/check_conflict_markers.py` and that checker over the files the pull request adds, modifies or renames (fails on merge-conflict marker lines) |
 | `readme-check` | pull requests; push to `main` | the README checker's unit tests, then `python3 scripts/check_readme.py README.md` (structure, metadata and local links only; not a required check yet, D-067) |
 | `secret-scan` | push to `main`; pull requests; manual dispatch | gitleaks over the git history |
 

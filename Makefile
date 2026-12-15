@@ -383,13 +383,15 @@ preflight: ## Run the CI checks locally and report every failure (PREFLIGHT_BASE
 	fi; \
 	echo "[preflight] All preflight checks passed. CI also runs secret-scan."
 
-preflight-commits: ## Check the commits since PREFLIGHT_BASE: message rules, commit format
+preflight-commits: ## Check the commits since PREFLIGHT_BASE: message rules, commit format, conflict markers in changed files
 	@git rev-parse --verify --quiet "$(PREFLIGHT_BASE)^{commit}" >/dev/null || { echo "[preflight-commits] $(PREFLIGHT_BASE) not found. Run: git fetch origin"; exit 2; }
 	@$(PYTHON) scripts/security/check_commit_messages.py --range "$(PREFLIGHT_BASE)..HEAD"
 	@$(PYTHON) scripts/security/check_commit_format.py --range "$(PREFLIGHT_BASE)..HEAD"
+	@git diff --name-only --diff-filter=AMR -z "$(PREFLIGHT_BASE)...HEAD" | xargs -0 -r $(PYTHON) scripts/vendor/check_conflict_markers.py
 
-commit-tests: ## Run the commit checker unit tests (same as the commit-message-check workflow)
+commit-tests: ## Run the commit checker and conflict-marker checker unit tests (same as the commit-message-check workflow)
 	@$(PYTHON) -m unittest discover -s tests/commit_message_check
+	@$(PYTHON) scripts/vendor/test_check_conflict_markers.py
 
 readme-test: ## Run the README checker unit tests (same as the readme-check workflow)
 	@$(PYTHON) -m unittest discover -s tests/readme_check

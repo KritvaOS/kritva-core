@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Conflict-marker check (KCI-X-12).** `commit-message-check` now fails a pull request whose added, modified or
+  renamed files contain merge-conflict marker lines. The checker and its self-test are the program-wide shared copies,
+  kept byte-identical under `scripts/vendor/`; `make commit-tests` and `make preflight-commits` run them locally.
+
 ## 1.0.0 — Core 1.0 API Maturity & Compatibility Foundation (KF-CORE-R10)
 
 Kritva Core 1.0.0 is the first release governed by an explicit compatibility and evolution contract. It adds **no
