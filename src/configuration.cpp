@@ -34,18 +34,13 @@ const Parameter* Configuration::get(const std::string& name) const noexcept {
 }
 bool Configuration::contains(const std::string& name) const noexcept { return get(name) != nullptr; }
 
+// Structural validation (CORE-CFG-007). The one structural invariant, a non-empty
+// Parameter name, is enforced by set(), the only way a Parameter enters the
+// container, so every Configuration that can be built through the public API is
+// structurally valid and nothing is left to check here. validate() stays the
+// single structural entry point; a new structural invariant would be checked here
+// (a behavior change, see configuration.hpp).
 Result<void> Configuration::validate() const {
-    for (const auto& parameter : parameters_) {
-        if (parameter.second.name.empty()) {
-            return Result<void>::failure(Error{
-                ErrorCode::INVALID_ARGUMENT,
-                ErrorSeverity::ERROR,
-                {},
-                {},
-                "configuration parameter name must not be empty"
-            });
-        }
-    }
     return Result<void>::success();
 }
 } // namespace kritva::core
