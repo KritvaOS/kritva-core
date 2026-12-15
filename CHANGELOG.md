@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Test build fix (KCI-CORE-02).** `tests/unit/component_context_test.cpp` no longer applies `std::move` to a
+  temporary (`-Wpessimizing-move`), which failed a `-Werror` build. The test now moves from a named context, so it still
+  exercises the move constructor. No header, source or behavior change.
+
 ## 1.0.0 — Core 1.0 API Maturity & Compatibility Foundation (KF-CORE-R10)
 
 Kritva Core 1.0.0 is the first release governed by an explicit compatibility and evolution contract. It adds **no
