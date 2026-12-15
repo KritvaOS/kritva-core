@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Conflict-marker check (KCI-X-12).** `commit-message-check` now fails a pull request whose added, modified or
+  renamed files contain merge-conflict marker lines. The checker and its self-test are the program-wide shared copies,
+  kept byte-identical under `scripts/vendor/`; `make commit-tests` and `make preflight-commits` run them locally.
 - **Test build fix (KCI-CORE-02).** `tests/unit/component_context_test.cpp` no longer applies `std::move` to a
   temporary (`-Wpessimizing-move`), which failed a `-Werror` build. The test now moves from a named context, so it still
   exercises the move constructor. No header, source or behavior change.
