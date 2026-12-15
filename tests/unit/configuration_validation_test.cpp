@@ -126,6 +126,28 @@ void test_validate_succeeds_for_every_constructible_configuration() {
     assert(moved.validate());
 }
 
+void test_validate_succeeds_after_every_public_mutation_path() {
+    // validate() has no failure path: the invariant lives in set(). Exercise every way the container can change.
+    Configuration c;
+    for (int i = 0; i < 3; ++i) {
+        const auto rejected = c.set(Parameter{"", std::int64_t{i}, ""});      // rejected again and again: nothing enters
+        assert(!rejected && rejected.error().code == ErrorCode::INVALID_ARGUMENT);
+        assert(c.size() == 0 && c.validate());
+    }
+    assert(c.set(Parameter{"a", std::int64_t{1}, ""}) && c.validate());
+    assert(c.set(Parameter{"a", std::string("replaced"), "d"}) && c.size() == 1 && c.validate());   // replacement by name
+    Configuration other;
+    assert(other.set(Parameter{"b", true, ""}) && other.set(Parameter{"c", 1.5, ""}));
+    other = c;                                                                // copy assignment over a populated object
+    assert(other.size() == 1 && other.contains("a") && other.validate());
+    Configuration target;
+    assert(target.set(Parameter{"z", false, ""}));
+    target = std::move(other);                                                // move assignment
+    assert(target.contains("a") && target.validate());
+    const auto result = c.validate();
+    assert(result.has_value());
+}
+
 void test_the_container_accepts_any_value_it_knows_no_ranges_or_types() {
     Configuration c;
     assert(c.set(Parameter{"empty_string", std::string(), ""}));
@@ -228,6 +250,7 @@ int main() {
     test_validate_is_the_const_side_effect_free_structural_entry_point();
     test_an_empty_name_is_rejected_atomically_at_set();
     test_validate_succeeds_for_every_constructible_configuration();
+    test_validate_succeeds_after_every_public_mutation_path();
     test_the_container_accepts_any_value_it_knows_no_ranges_or_types();
     test_core_exposes_no_semantic_knowledge();
     test_a_structurally_valid_configuration_can_be_semantically_rejected_by_the_component();
