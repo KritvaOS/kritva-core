@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Test build fix (KCI-CORE-02).** `tests/unit/component_context_test.cpp` no longer applies `std::move` to a
+  temporary (`-Wpessimizing-move`), which failed a `-Werror` build. The test now moves from a named context, so it still
+  exercises the move constructor. No header, source or behavior change.
+- **CI build variants (KCI-CORE-01, code part).** `Kritva Core CI` now also builds and tests Release, ASan+UBSan and
+  the strict `-Werror` warning set, alongside the existing Debug job. Actions are pinned by commit SHA and the workflow
+  has read-only permissions. Making these jobs required checks is an owner setting and is not part of this change.
 - **Docs drift (KCI-CORE-06).** `API.md` section 23 no longer says that `FAULT` lasts "until recovery is defined":
   every operation except `reset()` fails there, and `reset()` (section 24) is the way out. README section 11 now says CI
   runs eight workflows (it said six) and lists `contract-pin-check` and `progress-check`. New

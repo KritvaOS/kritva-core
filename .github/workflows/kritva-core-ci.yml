@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # File        : kritva-core-ci.yml
-# Description : Kritva Core build and contract test CI
+# Description : Kritva Core build and contract test CI (Debug, Release, ASan+UBSan, strict -Werror)
 #
 # Component   : Infrastructure
 # Module      : Kritva Core CI
@@ -21,18 +21,72 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   kritva-core-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
 
       - name: Configure
         run: |
           cmake -S . -B build \
             -DCMAKE_BUILD_TYPE=Debug
+
+      - name: Build
+        run: |
+          cmake --build build --parallel
+
+      - name: Test
+        run: |
+          cd build
+          ctest --output-on-failure
+
+  # Build variants: an optimized build, the sanitizers and the strict warning set used by
+  # the release gate records. Tests keep assert() active in Release (CMakeLists.txt).
+  kritva-core-variant:
+    name: kritva-core-${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: release
+            build_type: Release
+            cxx_flags: ""
+          - variant: asan-ubsan
+            build_type: Debug
+            cxx_flags: "-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+          - variant: werror
+            build_type: Debug
+            cxx_flags: "-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Werror"
+
+    env:
+      ASAN_OPTIONS: detect_leaks=1:abort_on_error=1
+      UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Configure
+        env:
+          BUILD_TYPE: ${{ matrix.build_type }}
+          CXX_FLAGS: ${{ matrix.cxx_flags }}
+        run: |
+          cmake -S . -B build \
+            -DCMAKE_BUILD_TYPE="$BUILD_TYPE" \
+            -DCMAKE_CXX_FLAGS="$CXX_FLAGS"
 
       - name: Build
         run: |
