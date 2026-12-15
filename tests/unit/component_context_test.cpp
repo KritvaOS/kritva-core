@@ -153,7 +153,8 @@ void test_the_context_owns_and_destroys_nothing() {
     {
         const ComponentContext context(*info, PlatformContext(*platform));
         const ComponentContext copy = context;
-        ComponentContext moved(std::move(ComponentContext(*info, PlatformContext(*platform))));
+        ComponentContext source(*info, PlatformContext(*platform));
+        ComponentContext moved(std::move(source));
         assert(copy.bound() && moved.bound());
     }                                                                         // every context is gone
     assert(!probe.platform_destroyed && probe.services_destroyed == 0);       // the adapter was not destroyed by them
