@@ -172,7 +172,7 @@ Evidence has types that are not interchangeable (a software test result, an audi
 
 ## 11. Build, Test, Regression and Validation
 
-CI runs six separate workflows (below). `make check` is the local pre-PR command; it is not the same as CI.
+CI runs eight separate workflows (below). `make check` is the local pre-PR command; it is not the same as CI.
 
 | Workflow | Trigger | What it runs |
 |---|---|---|
@@ -182,12 +182,14 @@ CI runs six separate workflows (below). `make check` is the local pre-PR command
 | `commit-message-check` | pull requests | the unit tests of both commit checkers, then `check_commit_messages.py` on the commits in the pull request (rejects session trailers and links) and `check_commit_format.py` on the same commits (the D-053 form; blocking since D-061); then the self-test of `scripts/vendor/check_conflict_markers.py` and that checker over the files the pull request adds, modifies or renames (fails on merge-conflict marker lines) |
 | `readme-check` | pull requests; push to `main` | the README checker's unit tests, then `python3 scripts/check_readme.py README.md` (structure, metadata and local links only; not a required check yet, D-067) |
 | `secret-scan` | push to `main`; pull requests; manual dispatch | gitleaks over the git history |
+| `contract-pin-check` | every push; pull requests | `python3 scripts/contract/check_contract_pin.py --verify-git` (the engineering contract matches its pin) |
+| `progress-check` | pull requests; push to `main` | `python3 scripts/progress_report.py --check` (the progress report matches its snapshot) |
 
 | Command | Effect | Notes |
 |---|---|---|
 | `make build`, `make test`, `make test-verbose` | generate (writes `build/`) | configure, build and run the CTest suite |
 | `make header-check` | check | source-header lint |
-| `make check-readme` | check | structural check of this README only (metadata, topics, relative links, placeholders); a PASS does not show the content is accurate; not part of `make check` or CI |
+| `make check-readme` | check | structural check of this README only (metadata, topics, relative links, placeholders) and the workflow-count check (section 11 names every file in `.github/workflows` and states their number); a PASS does not show the content is accurate; not part of `make check` or CI |
 | `make traceability-check`, `make api-docs-check`, `make api-inventory-check`, `make compat-policy-check`, `make api-surface-check`, `make security-docs-check` | check | audit scripts over the requirements, API pages, inventory, compatibility pages, the API surface snapshot and the security records |
 | `make format-check`, `make lint` | placeholder | print a to-do message and do nothing: they are not real checks even though `make check` runs them |
 | `make format` | placeholder | prints a to-do message; it formats nothing |

@@ -11,6 +11,13 @@
 - **CI build variants (KCI-CORE-01, code part).** `Kritva Core CI` now also builds and tests Release, ASan+UBSan and
   the strict `-Werror` warning set, alongside the existing Debug job. Actions are pinned by commit SHA and the workflow
   has read-only permissions. Making these jobs required checks is an owner setting and is not part of this change.
+- **Docs drift (KCI-CORE-06).** `API.md` section 23 no longer says that `FAULT` lasts "until recovery is defined":
+  every operation except `reset()` fails there, and `reset()` (section 24) is the way out. README section 11 now says CI
+  runs eight workflows (it said six) and lists `contract-pin-check` and `progress-check`. New
+  `scripts/check_readme_workflows.py` (run by `readme-check` and `make check-readme`, tests in `tests/readme_check/`)
+  fails when the stated count differs from the files in `.github/workflows` or a workflow is not named.
+  `docs/development/ENGINEERING_CONTRACT.md` section 1.3 still cites `.github/kritva-gate.json`, which this repository
+  does not have: that file is pinned and changing it needs the owner's approval and a new pin (its section 9).
 
 ## 1.0.0 — Core 1.0 API Maturity & Compatibility Foundation (KF-CORE-R10)
 
