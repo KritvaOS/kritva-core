@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Messaging headers provisional (KCI-CORE-05).** `docs/compatibility/API_INVENTORY.md` now classes
+  `messaging/message.hpp` and `messaging/topic.hpp` as `experimental` (provisional, decision D-INV-7) instead of
+  `stable`: no transport and no second consumer exists, and the slice transport is an open program decision
+  (KCI-X-06). Both headers say so in a `// Stability: experimental` comment; behavior and signatures are unchanged.
+  `scripts/audit/check_api_inventory.py` now fails when a header's stability comment and its inventory class disagree
+  (two new self-test cases). `API.md` and `REQUIREMENTS.md` (CORE-MSG-001, CORE-MSG-002, CORE-COMPAT-001) are updated.
+  The reclassification is a proposal under the evolution review of `docs/compatibility/VERSIONING_POLICY.md` section 5.
 - **Conflict-marker check (KCI-X-12).** `commit-message-check` now fails a pull request whose added, modified or
   renamed files contain merge-conflict marker lines. The checker and its self-test are the program-wide shared copies,
   kept byte-identical under `scripts/vendor/`; `make commit-tests` and `make preflight-commits` run them locally.
