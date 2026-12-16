@@ -45,7 +45,10 @@ CMAKE  := cmake
 # Code coverage configuration.
 COVERAGE_BUILD_DIR := build-coverage
 GCOVR := gcovr
-COVERAGE_MIN_LINE ?= 0
+# Line-coverage floor for coverage-check, a ratchet (KCI-CORE-07): set from the measured value
+# (627 of 632 production lines, 99.2%, gcovr 8.9, GCC 13, 2026-12-16). Raise it when coverage
+# rises; never lower it to make a change pass.
+COVERAGE_MIN_LINE ?= 99
 
 
 # Default build configuration.
@@ -91,7 +94,7 @@ clean: ## Remove build artifacts
 #------------------------------------------------------------------------------
 ##@ Test
 
-.PHONY: test test-verbose
+.PHONY: test test-verbose test-unit test-integration
 
 test: build ## Build and run tests
 	@echo "[test] Running tests..."
@@ -100,6 +103,17 @@ test: build ## Build and run tests
 test-verbose: build ## Build and run tests with verbose output
 	@echo "[test] Running tests (verbose)..."
 	cd $(BUILD_DIR) && ctest --output-on-failure --verbose
+
+# CTest labels come from CMakeLists.txt: unit (tests/unit), integration (tests/integration),
+# contract (tests/contract), audit and install (script-driven tests). --no-tests=error makes an
+# empty selection fail instead of passing.
+test-unit: build ## Build and run the unit tests (CTest label unit: tests/unit/*_test.cpp)
+	@echo "[test] Running unit tests..."
+	cd $(BUILD_DIR) && ctest --output-on-failure --no-tests=error -L '^unit$$'
+
+test-integration: build ## Build and run the integration tests (CTest label integration: tests/integration/*_test.cpp)
+	@echo "[test] Running integration tests..."
+	cd $(BUILD_DIR) && ctest --output-on-failure --no-tests=error -L '^integration$$'
 
 #------------------------------------------------------------------------------
 # Source Header Check
@@ -210,30 +224,14 @@ api-surface-update: ## Regenerate the API surface snapshot (a deliberate change;
 	$(PYTHON) $(SCRIPT_DIR)/audit/check_api_surface.py --update
 
 #------------------------------------------------------------------------------
-# Code Formatting
+# Documentation Check
 #------------------------------------------------------------------------------
-##@ Code Formatting
+##@ Documentation Check
 
-.PHONY: format format-check
+.PHONY: docs-check
 
-format: ## Format source code
-	@echo "[format] Formatting source files..."
-	@echo "[format] TODO: configure clang-format"
-
-format-check: ## Check source formatting
-	@echo "[format] Checking source formatting..."
-	@echo "[format] TODO: configure clang-format"
-
-#------------------------------------------------------------------------------
-# Static Analysis / Lint
-#------------------------------------------------------------------------------
-##@ Static Analysis / Lint
-
-.PHONY: lint
-
-lint: ## Run static analysis and lint checks
-	@echo "[lint] Running static analysis..."
-	@echo "[lint] TODO: configure clang-tidy / cppcheck"
+docs-check: check-readme api-docs-check compat-policy-check security-docs-check ## Documentation structure and link checks: README (structure, relative links, workflow count), docs/api, docs/compatibility, docs/security
+	@echo "[docs-check] README, API, compatibility and security documentation checks passed (structure and references, not content accuracy)."
 
 #------------------------------------------------------------------------------
 # Repository Validation
@@ -247,9 +245,9 @@ lint: ## Run static analysis and lint checks
 
 .PHONY: check
 
-check: header-check traceability-check api-docs-check api-inventory-check compat-policy-check api-surface-check security-docs-check format-check lint ## Run all local repository checks
+check: header-check traceability-check api-docs-check api-inventory-check compat-policy-check api-surface-check security-docs-check ## Run all local repository checks
 	@echo ""
-	@echo "[check] The audit and header checks passed. format-check and lint are placeholders (nothing was checked), and this target does not run CTest."
+	@echo "[check] The audit and header checks passed. No formatting or static-analysis check exists (make lint exits 3), and this target does not run CTest."
 
 
 #------------------------------------------------------------------------------
@@ -338,13 +336,9 @@ define not_implemented
 	@echo "NOT_IMPLEMENTED: $(1) has no tests yet; this is not a pass"; exit 3
 endef
 
-.PHONY: test-unit
-test-unit: ## Unit tests (NOT_IMPLEMENTED: exits 3)
-	$(call not_implemented,test-unit)
-
-.PHONY: test-integration
-test-integration: ## Integration tests (NOT_IMPLEMENTED: exits 3)
-	$(call not_implemented,test-integration)
+.PHONY: lint
+lint: ## Static analysis and lint (NOT_IMPLEMENTED: exits 3; no clang-tidy or cppcheck configuration exists)
+	$(call not_implemented,lint)
 
 .PHONY: test-regression
 test-regression: ## Regression tests (NOT_IMPLEMENTED: exits 3)
@@ -353,10 +347,6 @@ test-regression: ## Regression tests (NOT_IMPLEMENTED: exits 3)
 .PHONY: acceptance
 acceptance: ## Acceptance gate (NOT_IMPLEMENTED: exits 3)
 	$(call not_implemented,acceptance)
-
-.PHONY: docs-check
-docs-check: ## Documentation link and structure check (NOT_IMPLEMENTED: exits 3)
-	$(call not_implemented,docs-check)
 
 ##@ Preflight
 # "make preflight" is the one command to run before pushing. It runs the checks CI runs on a pull request

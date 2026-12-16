@@ -49,7 +49,7 @@ Core is an API-first, platform-independent library. Platform implementations are
 
 **Core does not own** Linux/PREEMPT_RT, FreeRTOS, STM32/TI BSPs, ROS 2/DDS, EtherCAT, vendor drivers or robot algorithms. Do not add them here; propose the boundary first ([AGENTS.md](AGENTS.md)).
 
-**Implementation state.** IMPLEMENTED: the library at version 1.0.0 (see [VERSION](VERSION)): 49 public headers under `include/kritva/core/` (inventoried in [docs/compatibility/API_INVENTORY.md](docs/compatibility/API_INVENTORY.md)), eight source files under `src/`, and unit, contract, integration, platform-conformance, install and compatibility tests under `tests/`. PROPOSED or planning-only: the later phases listed as P1 and beyond in [REQUIREMENTS.md](REQUIREMENTS.md). NOT IMPLEMENTED as real checks: source formatting and static analysis (`make format-check` and `make lint` are placeholders; see section 11). A published tag or a "RELEASED" line in the planning records is the repository's own record; it is not central acceptance by kritva-program and does not make the library safe or fit for any robot (see section 13).
+**Implementation state.** IMPLEMENTED: the library at version 1.0.0 (see [VERSION](VERSION)): 49 public headers under `include/kritva/core/` (inventoried in [docs/compatibility/API_INVENTORY.md](docs/compatibility/API_INVENTORY.md)), eight source files under `src/`, and unit, contract, integration, platform-conformance, install and compatibility tests under `tests/`. PROPOSED or planning-only: the later phases listed as P1 and beyond in [REQUIREMENTS.md](REQUIREMENTS.md). NOT IMPLEMENTED as real checks: source formatting (no target) and static analysis (`make lint` fails with NOT_IMPLEMENTED); `make test-regression` and `make acceptance` also fail with NOT_IMPLEMENTED (see section 11). A published tag or a "RELEASED" line in the planning records is the repository's own record; it is not central acceptance by kritva-program and does not make the library safe or fit for any robot (see section 13).
 
 ## 2. Position in the KritvaOS Ecosystem
 
@@ -95,7 +95,7 @@ Labels: INPUT is edited by hand and read by a tool or review; GENERATED is writt
 | [cmake/](cmake/), [CMakeLists.txt](CMakeLists.txt), [CMakePresets.json](CMakePresets.json) | Build and install package configuration | INPUT; IMPLEMENTED | |
 | [config/](config/) | Source-header lint configuration | INPUT | |
 | [examples/](examples/) | Examples | NOT YET IMPLEMENTED (empty) | |
-| [Makefile](Makefile) | Local commands (`make help`) | INPUT | Some targets are placeholders (section 11) |
+| [Makefile](Makefile) | Local commands (`make help`) | INPUT | Unimplemented gates exit 3 (section 11) |
 | `.github/` | CODEOWNERS, pull request template, workflows | AUTHORITATIVE | |
 | [VERSION](VERSION), [CHANGELOG.md](CHANGELOG.md), [LICENSE](LICENSE), [SECURITY.md](SECURITY.md), [AGENTS.md](AGENTS.md) | Version, release notes, licence, security policy, agent rules | AUTHORITATIVE | |
 
@@ -176,7 +176,7 @@ CI runs eight separate workflows (below). `make check` is the local pre-PR comma
 
 | Workflow | Trigger | What it runs |
 |---|---|---|
-| `Kritva Core CI` (`kritva-core-ci.yml`) | every push; pull requests | four jobs, each a CMake configure, build and `ctest --output-on-failure`: Debug (`kritva-core-test`), Release (`kritva-core-release`), ASan+UBSan (`kritva-core-asan-ubsan`) and the strict `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Werror` set (`kritva-core-werror`); not a required check (owner setting) |
+| `Kritva Core CI` (`kritva-core-ci.yml`) | every push; pull requests | four jobs, each a CMake configure, build and `ctest --output-on-failure`: Debug (`kritva-core-test`), Release (`kritva-core-release`), ASan+UBSan (`kritva-core-asan-ubsan`) and the strict `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Werror` set (`kritva-core-werror`); a fifth job (`kritva-core-coverage`) runs `make coverage-check` (installs `gcovr` 8.9 into a temporary virtual environment) and fails below the line-coverage floor; not a required check (owner setting) |
 | `source-header-check` | every push; pull requests | `python3 scripts/lint/check_source_headers.py --mode tracked --strict` |
 | `status-report` | every push; pull requests | four distinct steps: the status generator tests, `gen_status.py --check-facts`, the vendored schema checksum, and validation of `status/status.json` against schema 2.0 (installs `jsonschema`) |
 | `commit-message-check` | pull requests | the unit tests of both commit checkers, then `check_commit_messages.py` on the commits in the pull request (rejects session trailers and links) and `check_commit_format.py` on the same commits (the D-053 form; blocking since D-061); then the self-test of `scripts/vendor/check_conflict_markers.py` and that checker over the files the pull request adds, modifies or renames (fails on merge-conflict marker lines) |
@@ -188,20 +188,21 @@ CI runs eight separate workflows (below). `make check` is the local pre-PR comma
 | Command | Effect | Notes |
 |---|---|---|
 | `make build`, `make test`, `make test-verbose` | generate (writes `build/`) | configure, build and run the CTest suite |
+| `make test-unit`, `make test-integration` | generate (writes `build/`) | build, then run only the CTests labelled `unit` (`tests/unit`) or `integration` (`tests/integration`); an empty selection fails. Labels are set in `CMakeLists.txt` (also `contract`, `audit`, `install`) |
 | `make header-check` | check | source-header lint |
 | `make check-readme` | check | structural check of this README only (metadata, topics, relative links, placeholders) and the workflow-count check (section 11 names every file in `.github/workflows` and states their number); a PASS does not show the content is accurate; not part of `make check` or CI |
 | `make traceability-check`, `make api-docs-check`, `make api-inventory-check`, `make compat-policy-check`, `make api-surface-check`, `make security-docs-check` | check | audit scripts over the requirements, API pages, inventory, compatibility pages, the API surface snapshot and the security records |
-| `make format-check`, `make lint` | placeholder | print a to-do message and do nothing: they are not real checks even though `make check` runs them |
-| `make format` | placeholder | prints a to-do message; it formats nothing |
-| `make check` | check | runs the header and audit targets plus the format-check and lint placeholders; it does not run CTest |
+| `make docs-check` | check | `check-readme`, `api-docs-check`, `compat-policy-check` and `security-docs-check`: documentation structure and references, not content accuracy |
+| `make lint`, `make test-regression`, `make acceptance` | not implemented | print `NOT_IMPLEMENTED` and fail (the recipe exits 3; `make` reports `Error 3`), never a pass (no clang-tidy or cppcheck configuration, no regression or acceptance suite yet); there is no formatting target |
+| `make check` | check | runs the header and audit targets; it does not run CTest, formatting or static analysis |
 | `make preflight` | generate (writes `build/`) | the CI checks that run on this machine, locally: the header and audit checks (`make check`), the README check and its tests, the commit checker tests and the commit checks over your branch commits, the contract pin check, the progress report check, the status generator tests, the status facts check, the status schema check and the CMake build with CTest (`make test`); lists every failure; run `git fetch origin` first; it does not run `secret-scan` and does not replace CI |
 | `make hooks-install`, `make preflight-hook-off` | modify | `hooks-install` makes `git push` run `make preflight` in this clone; `preflight-hook-off` turns that off (`git push --no-verify` skips it once) |
-| `make coverage`, `make coverage-check` | generate (writes a coverage build and report) | `coverage-check` enforces a minimum line coverage; not in CI |
+| `make coverage`, `make coverage-check` | generate (writes a coverage build and report) | `coverage-check` fails below `COVERAGE_MIN_LINE` (99 % of production lines, a ratchet set from the measured 99.2 %; raise it, never lower it); CI runs it (`kritva-core-coverage`) |
 | `make api-surface-update` | modify (regenerates the API surface snapshot) | a deliberate change; needs an evolution review |
 | `make clean`, `make coverage-clean`, `make rebuild` | modify (deletes build artefacts) | local only |
 | `make install` | modify (writes to the install prefix) | `PREFIX=<dir>` overrides the prefix |
 
-`make check` runs the header lint and the audit scripts and nothing else: it does not run CTest, so a passing `make check` does not show that any test passes (run `make test` or the CMake and `ctest` sequence in section 6 for that), and its closing message does not mean that formatting or static analysis were checked, because those two targets do nothing. A passing audit shows that the repository's documents, inventory and records agree with each other. It does not show that a design is right, that a gate is closed or that the library is fit for a robot. `make test` and CI run on the host compiler only: there is no hardware or real-time test here.
+`make check` runs the header lint and the audit scripts and nothing else: it does not run CTest, so a passing `make check` does not show that any test passes (run `make test` or the CMake and `ctest` sequence in section 6 for that), and it checks neither formatting nor static analysis, because no such check exists yet. A passing audit shows that the repository's documents, inventory and records agree with each other. It does not show that a design is right, that a gate is closed or that the library is fit for a robot. `make test` and CI run on the host compiler only: there is no hardware or real-time test here.
 
 ## 12. Git Workflow and Review
 

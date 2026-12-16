@@ -473,4 +473,25 @@ if(KRITVA_CORE_BUILD_TESTS)
             -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/install/package_version_matrix.cmake
     )
 
+    # Test labels, used by make test-unit and make test-integration (KCI-CORE-07). A test built from a
+    # source file takes the label of its directory (unit, integration, contract); a test that runs a
+    # script takes install when it builds against an installed package and audit otherwise. A compiled
+    # test in any other directory stops the configure, so no test can silently drop out of a label.
+    get_property(KRITVA_ALL_TESTS DIRECTORY PROPERTY TESTS)
+    foreach(test_name IN LISTS KRITVA_ALL_TESTS)
+        if(TARGET ${test_name}_test)
+            get_target_property(test_sources ${test_name}_test SOURCES)
+            if(test_sources MATCHES "^tests/(unit|integration|contract)/[^;]*_test\\.cpp$")
+                set(test_label ${CMAKE_MATCH_1})
+            else()
+                message(FATAL_ERROR "test ${test_name}: no label for its source ${test_sources}")
+            endif()
+        elseif(test_name MATCHES "install_consumer|package_version_matrix")
+            set(test_label install)
+        else()
+            set(test_label audit)
+        endif()
+        set_tests_properties(${test_name} PROPERTIES LABELS ${test_label})
+    endforeach()
+
 endif()

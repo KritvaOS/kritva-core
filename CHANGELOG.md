@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Coverage floor and make targets (KCI-CORE-07).** `COVERAGE_MIN_LINE` was 0, so `make coverage-check` could not
+  fail. It is now 99, a ratchet set from the measured 627 of 632 production lines (99.2 %), and the new
+  `kritva-core-coverage` job in `Kritva Core CI` runs `make coverage-check` (gcovr 8.9 in a temporary virtual
+  environment). `make test-unit` and `make test-integration` now build and run the CTests labelled `unit` (53) and
+  `integration` (7); `CMakeLists.txt` labels every test from its directory (also `contract`, `audit`, `install`) and
+  stops the configure for a compiled test it cannot label. `make docs-check` runs the README, API, compatibility and
+  security documentation checks. `make format` and `make format-check`, which printed a to-do and passed, are removed
+  (no formatter is configured); `make lint` now fails with `NOT_IMPLEMENTED` (recipe exit 3) instead of passing, and `make check` no
+  longer runs either. `make test-regression` and `make acceptance` still exit 3: no regression or acceptance suite
+  exists yet. README section 11 describes the targets and the new CI job.
 - **Conflict-marker check (KCI-X-12).** `commit-message-check` now fails a pull request whose added, modified or
   renamed files contain merge-conflict marker lines. The checker and its self-test are the program-wide shared copies,
   kept byte-identical under `scripts/vendor/`; `make commit-tests` and `make preflight-commits` run them locally.
