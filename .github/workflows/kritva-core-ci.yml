@@ -115,6 +115,11 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/coverage-venv"
           "$RUNNER_TEMP/coverage-venv/bin/python" -m pip install gcovr==8.9
 
+      - name: Toolchain versions (the floor depends on them)
+        run: |
+          g++ --version | head -n 1
+          gcov --version | head -n 1
+
       - name: Coverage build, tests and floor
         run: |
           PATH="$RUNNER_TEMP/coverage-venv/bin:$PATH" make coverage-check

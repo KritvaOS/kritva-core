@@ -45,10 +45,12 @@ CMAKE  := cmake
 # Code coverage configuration.
 COVERAGE_BUILD_DIR := build-coverage
 GCOVR := gcovr
-# Line-coverage floor for coverage-check, a ratchet (KCI-CORE-07): set from the measured value
-# (627 of 632 production lines, 99.2%, gcovr 8.9, GCC 13, 2026-12-16). Raise it when coverage
-# rises; never lower it to make a change pass.
-COVERAGE_MIN_LINE ?= 99
+# Line-coverage floor for coverage-check, a ratchet (KCI-CORE-07), set from the values measured on
+# 2026-12-16 with gcovr 8.9, rounded down: 637 of 651 production lines (97.8%) in the CI job
+# kritva-core-coverage (ubuntu-latest, its GCC), 627 of 632 (99.2%) with GCC 13.3. Newer GCC also counts
+# lines such as defaulted virtual destructors, hence the difference. Raise the floor when coverage rises;
+# never lower it to make a change pass.
+COVERAGE_MIN_LINE ?= 97
 
 
 # Default build configuration.

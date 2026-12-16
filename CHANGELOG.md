@@ -3,7 +3,8 @@
 ## Unreleased
 
 - **Coverage floor and make targets (KCI-CORE-07).** `COVERAGE_MIN_LINE` was 0, so `make coverage-check` could not
-  fail. It is now 99, a ratchet set from the measured 627 of 632 production lines (99.2 %), and the new
+  fail. It is now 97, a ratchet set from the lower of today's measurements (637 of 651 production lines, 97.8 %, in
+  CI; 627 of 632, 99.2 %, with GCC 13.3, which counts fewer lines), and the new
   `kritva-core-coverage` job in `Kritva Core CI` runs `make coverage-check` (gcovr 8.9 in a temporary virtual
   environment). `make test-unit` and `make test-integration` now build and run the CTests labelled `unit` (53) and
   `integration` (7); `CMakeLists.txt` labels every test from its directory (also `contract`, `audit`, `install`) and
