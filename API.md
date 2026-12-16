@@ -70,7 +70,7 @@ Lifecycle transitions are validated by the Core lifecycle implementation. The al
 
 ## 13. Result Contract
 
-`Result<T>` and `Result<void>` hold exactly one outcome: success (`has_value()`) or failure (an `Error`). `value()` requires success, `error()` requires failure, and `failure()` requires `error.code != ErrorCode::NONE`. Violations are programming errors: `assert` in debug builds, undefined behavior in release builds. Accessors never throw. Results are copyable/movable when `T` is; a moved-from Result keeps its outcome but its payload is unspecified. There is no default constructor. Results are not thread-safe. See `include/kritva/core/error/result.hpp` (CORE-ERR-004).
+`Result<T>` and `Result<void>` hold exactly one outcome: success (`has_value()`) or failure (an `Error`). `value()` requires success, `error()` requires failure, and `failure()` requires `error.code != ErrorCode::NONE`. Violations are programming errors and are checked in every build, with or without `NDEBUG`: the process ends with `std::abort()` (never undefined behavior, never an exception). `Result<T>` and `Result<void>` are `[[nodiscard]]`, so ignoring a returned Result is diagnosed; discard one deliberately with a `(void)` cast. Accessors never throw. Results are copyable/movable when `T` is; a moved-from Result keeps its outcome but its payload is unspecified. There is no default constructor. Results are not thread-safe. See `include/kritva/core/error/result.hpp` (CORE-ERR-004).
 
 ## 14. Status Contract
 
