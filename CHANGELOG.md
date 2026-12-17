@@ -13,6 +13,13 @@
   (no formatter is configured); `make lint` now fails with `NOT_IMPLEMENTED` (recipe exit 3) instead of passing, and `make check` no
   longer runs either. `make test-regression` and `make acceptance` still exit 3: no regression or acceptance suite
   exists yet. README section 11 describes the targets and the new CI job.
+- **Messaging headers provisional (KCI-CORE-05).** `docs/compatibility/API_INVENTORY.md` now classes
+  `messaging/message.hpp` and `messaging/topic.hpp` as `experimental` (provisional, decision D-INV-7) instead of
+  `stable`: no transport and no second consumer exists, and the slice transport is an open program decision
+  (KCI-X-06). Both headers say so in a `// Stability: experimental` comment; behavior and signatures are unchanged.
+  `scripts/audit/check_api_inventory.py` now fails when a header's stability comment and its inventory class disagree
+  (two new self-test cases). `API.md` and `REQUIREMENTS.md` (CORE-MSG-001, CORE-MSG-002, CORE-COMPAT-001) are updated.
+  The reclassification is a proposal under the evolution review of `docs/compatibility/VERSIONING_POLICY.md` section 5.
 - **Result and Runtime preconditions checked in every build (KCI-CORE-03).** `Result<T>::value()`, `error()` and
   `failure(Error)` (and the `Result<void>` equivalents) used `assert()`, so with `NDEBUG` (every Release build) a
   violated precondition was undefined behavior. They now end the process with `std::abort()` in every build. The

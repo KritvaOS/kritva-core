@@ -16,6 +16,9 @@
 // Created     : 26-09-2026
 //==============================================================================
 
+// Stability: experimental (provisional). Not covered by the Core 1.x compatibility
+// rules until the slice transport decision lands (docs/compatibility/API_INVENTORY.md,
+// D-INV-7). Behavior and signatures are unchanged.
 
 #pragma once
 #include "../types/id.hpp"
