@@ -19,7 +19,7 @@
 
 #pragma once
 #include "error.hpp"
-#include <cassert>
+#include <cstdlib>
 #include <optional>
 #include <utility>
 
@@ -33,11 +33,14 @@ namespace kritva::core {
 //     (has_value() == false, carrying an Error).
 //   - value()  has the precondition has_value() == true.
 //   - error()  has the precondition has_value() == false.
-//   - Violating a precondition is a programming error: it is undefined
-//     behavior in release builds and is trapped by assert() when NDEBUG is not
-//     defined. Callers must check has_value() / operator bool first.
+//   - Violating a precondition is a programming error. It is checked in every
+//     build, whether or not NDEBUG is defined: the process ends with
+//     std::abort() (SIGABRT). It is never undefined behavior and never an
+//     exception. Callers must check has_value() / operator bool first.
 //   - failure(Error) has the precondition error.code != ErrorCode::NONE, so a
-//     failure never carries the "no error" code. Same trap/UB rule as above.
+//     failure never carries the "no error" code. Same check as above.
+//   - Result is [[nodiscard]]: a call that returns a Result and ignores it is
+//     diagnosed by the compiler. Discard one deliberately with a (void) cast.
 //   - Copy and move: Result is copyable and movable when T is. A copy has the
 //     same outcome (success/failure) and an equal payload as its source. A
 //     moved-from Result keeps its outcome (has_value() is unchanged) but its
@@ -51,14 +54,16 @@ namespace kritva::core {
 //   - Blocking / synchronization: none. Not thread-safe; a Result object must
 //     not be accessed concurrently without external synchronization.
 //   - Complexity: all operations are O(1) apart from moving/copying T or Error.
-//   - Exceptions: accessors never throw.
+//     A precondition check is one branch.
+//   - Exceptions: accessors never throw. A precondition violation calls
+//     std::abort(), which does not return.
 //------------------------------------------------------------------------------
-template<class T> class Result {
+template<class T> class [[nodiscard]] Result {
 public:
     static Result success(T value) { return Result{std::move(value), std::nullopt}; }
     /// Precondition: error.code != ErrorCode::NONE.
     static Result failure(Error error) {
-        assert(error.code != ErrorCode::NONE);
+        if (error.code == ErrorCode::NONE) std::abort();
         return Result{std::nullopt, std::move(error)};
     }
 
@@ -66,12 +71,12 @@ public:
     [[nodiscard]] explicit operator bool() const noexcept { return has_value(); }
 
     /// Precondition: has_value().
-    [[nodiscard]] const T& value() const& noexcept { assert(has_value()); return *value_; }
-    [[nodiscard]] T& value() & noexcept { assert(has_value()); return *value_; }
-    [[nodiscard]] T&& value() && noexcept { assert(has_value()); return std::move(*value_); }
+    [[nodiscard]] const T& value() const& noexcept { if (!has_value()) std::abort(); return *value_; }
+    [[nodiscard]] T& value() & noexcept { if (!has_value()) std::abort(); return *value_; }
+    [[nodiscard]] T&& value() && noexcept { if (!has_value()) std::abort(); return std::move(*value_); }
 
     /// Precondition: !has_value().
-    [[nodiscard]] const Error& error() const& noexcept { assert(!has_value()); return *error_; }
+    [[nodiscard]] const Error& error() const& noexcept { if (has_value()) std::abort(); return *error_; }
 
 private:
     Result(std::optional<T> value, std::optional<Error> error)
@@ -80,12 +85,12 @@ private:
     std::optional<Error> error_;
 };
 
-template<> class Result<void> {
+template<> class [[nodiscard]] Result<void> {
 public:
     static Result success() { return Result{true, std::nullopt}; }
     /// Precondition: error.code != ErrorCode::NONE.
     static Result failure(Error error) {
-        assert(error.code != ErrorCode::NONE);
+        if (error.code == ErrorCode::NONE) std::abort();
         return Result{false, std::move(error)};
     }
 
@@ -93,7 +98,7 @@ public:
     [[nodiscard]] explicit operator bool() const noexcept { return success_; }
 
     /// Precondition: !has_value().
-    [[nodiscard]] const Error& error() const& noexcept { assert(!success_); return *error_; }
+    [[nodiscard]] const Error& error() const& noexcept { if (success_) std::abort(); return *error_; }
 
 private:
     Result(bool success, std::optional<Error> error) : success_(success), error_(std::move(error)) {}
