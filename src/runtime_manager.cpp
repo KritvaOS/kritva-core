@@ -18,7 +18,7 @@
 
 #include <kritva/core/runtime/runtime_manager.hpp>
 
-#include <cassert>
+#include <cstdlib>
 #include <string>
 #include <utility>
 
@@ -37,9 +37,10 @@ Result<void> RuntimeManager::setup_closed(const char* operation) const {
 }
 
 void RuntimeManager::transition(LifecycleState target) {
-    const auto r = lifecycle_.transition_to(target);   // reuse the Core transition table
-    assert(r.has_value());
-    (void)r;
+    // Invariant: the manager only requests transitions the Core table allows. Checked in
+    // every build (KCI-CORE-03): a violation ends the process instead of continuing in an
+    // unrecorded state.
+    if (!lifecycle_.transition_to(target).has_value()) std::abort();
 }
 
 Result<void> RuntimeManager::register_component(Component& component) {
@@ -65,7 +66,7 @@ Result<std::vector<ComponentId>> RuntimeManager::component_order() const {
 
 Result<void> RuntimeManager::call(ComponentId id, Step step, const Configuration* configuration) {
     Component* component = registry_.find(id);
-    assert(component != nullptr);                         // order_ only lists registered components
+    if (component == nullptr) std::abort();               // order_ only lists registered components; checked in every build
     Result<void> result = Result<void>::success();
     switch (step) {
         case Step::CONFIGURE:  result = component->configure(*configuration); break;

@@ -153,6 +153,14 @@ if(KRITVA_CORE_BUILD_TESTS)
     target_link_libraries(kritva_core_result_test PRIVATE kritva_core)
     add_test(NAME kritva_core_result COMMAND kritva_core_result_test)
 
+    #Add Test: tests/unit/result_release_contract_test.cpp
+    # Defines NDEBUG itself (as a Release consumer of result.hpp): checks that every Result
+    # precondition still aborts when assert() is compiled out (CORE-ERR-004, KCI-CORE-03).
+    add_executable(kritva_core_result_release_contract_test tests/unit/result_release_contract_test.cpp)
+    target_link_libraries(kritva_core_result_release_contract_test PRIVATE kritva_core)
+    add_test(NAME kritva_core_result_release_contract COMMAND kritva_core_result_release_contract_test)
+    set_tests_properties(kritva_core_result_release_contract PROPERTIES SKIP_RETURN_CODE 77)
+
     #Add Test: tests/unit/capability_test.cpp
     add_executable(kritva_core_capability_test tests/unit/capability_test.cpp)
     target_link_libraries(kritva_core_capability_test PRIVATE kritva_core)
@@ -399,6 +407,10 @@ if(KRITVA_CORE_BUILD_TESTS)
     add_test(NAME kritva_core_reference_platform COMMAND kritva_core_reference_platform_test)
 
     #Add Test: tests/audit/production_isolation.cmake (production code never depends on test-only support)
+    add_test(NAME kritva_core_library_preconditions
+        COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DCXX_COMPILER=${CMAKE_CXX_COMPILER}
+            -DWORK_DIR=${CMAKE_BINARY_DIR}/library_preconditions_test
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/audit/library_preconditions.cmake)
     add_test(NAME kritva_core_test_isolation
         COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR} -DCXX_COMPILER=${CMAKE_CXX_COMPILER}
             -DWORK_DIR=${CMAKE_BINARY_DIR}/isolation_test
