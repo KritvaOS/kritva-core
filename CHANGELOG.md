@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Result and Runtime preconditions checked in every build (KCI-CORE-03).** `Result<T>::value()`, `error()` and
+  `failure(Error)` (and the `Result<void>` equivalents) used `assert()`, so with `NDEBUG` (every Release build) a
+  violated precondition was undefined behavior. They now end the process with `std::abort()` in every build. The
+  internal invariant checks in `RuntimeManager` (`transition()`, `call()`) and `DependencyGraph::order()` do the same.
+  `Result<T>` and `Result<void>` are now `[[nodiscard]]` (a Review-required change under
+  `docs/compatibility/VERSIONING_POLICY.md`; API surface snapshot regenerated). Four test lines that ignored a returned
+  Result now cast it to `void`. New tests: `kritva_core_result_release_contract` (death checks compiled with `NDEBUG`)
+  and `kritva_core_library_preconditions` (no `assert()` in `include/` or `src/`; ignoring a Result fails with
+  `-Werror=unused-result`). `CORE-ERR-004`, `API.md` and `docs/api/error/ERROR_CODES.md` describe the new behavior.
+  `VERSION` is unchanged: the version number is an owner decision.
 - **Conflict-marker check (KCI-X-12).** `commit-message-check` now fails a pull request whose added, modified or
   renamed files contain merge-conflict marker lines. The checker and its self-test are the program-wide shared copies,
   kept byte-identical under `scripts/vendor/`; `make commit-tests` and `make preflight-commits` run them locally.

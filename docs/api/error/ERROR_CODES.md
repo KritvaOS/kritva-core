@@ -54,7 +54,7 @@ None of its own. Several codes are returned by lifecycle and configuration opera
 
 ## 6. Error behavior
 
-These types report errors and do not fail. The only precondition is `Result::failure()` with a non-`NONE` code; violating it is asserted when `NDEBUG` is not defined and undefined behavior in release builds (`CORE-ERR-004`).
+These types report errors and do not fail. The only precondition is `Result::failure()` with a non-`NONE` code; violating it ends the process with `std::abort()` in every build, with or without `NDEBUG` (`CORE-ERR-004`).
 
 ## 7. Thread safety
 

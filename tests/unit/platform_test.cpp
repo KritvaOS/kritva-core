@@ -457,7 +457,7 @@ void test_scheduler_ids_nonzero_and_unique() {
     config.name = "t";
     const auto first = scheduler.create_task(config, task_entry, nullptr);
     assert(first && first.value() != 0);
-    scheduler.stop();
+    (void)scheduler.stop();  // the outcome is not under test here
     const auto second = scheduler.create_task(config, task_entry, nullptr);
     assert(second && second.value() != 0 && second.value() != first.value());
 }

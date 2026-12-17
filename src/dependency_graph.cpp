@@ -18,7 +18,7 @@
 
 #include <kritva/core/runtime/dependency_graph.hpp>
 
-#include <cassert>
+#include <cstdlib>
 #include <string>
 #include <utility>
 
@@ -146,8 +146,9 @@ Result<std::vector<ComponentId>> DependencyGraph::order(const ComponentRegistry&
         }
     }
 
-    // add_dependency() keeps the graph acyclic, so every component is placed.
-    assert(ordered.size() == unmet.size());
+    // add_dependency() keeps the graph acyclic, so every component is placed. Checked in
+    // every build: a violation ends the process instead of returning a partial order.
+    if (ordered.size() != unmet.size()) std::abort();
     return Result<std::vector<ComponentId>>::success(std::move(ordered));
 }
 

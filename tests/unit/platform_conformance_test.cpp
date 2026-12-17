@@ -226,7 +226,7 @@ struct StopFailsWhenStopped : ReferenceTimer {
 };
 struct OneShotFiresAgain : ReferenceTimer {       // re-arms itself after firing
     Result<void> start(Duration p, TimerMode m, Callback c) override { period_ = p; mode_ = m; cb_ = c; return ReferenceTimer::start(p, m, c); }
-    void advance(std::int64_t ns) { const auto before = fired(); ReferenceTimer::advance(ns); if (fired() > before && !running() && mode_ == TimerMode::ONE_SHOT) ReferenceTimer::start(period_, mode_, cb_); }
+    void advance(std::int64_t ns) { const auto before = fired(); ReferenceTimer::advance(ns); if (fired() > before && !running() && mode_ == TimerMode::ONE_SHOT) (void)ReferenceTimer::start(period_, mode_, cb_); }
     Duration period_{}; TimerMode mode_{TimerMode::ONE_SHOT}; Callback cb_{};
 };
 struct StopDoesNotStop : ReferenceTimer {         // reports success but keeps firing
@@ -251,7 +251,7 @@ struct NegativePeriodAccepted_Timer : ReferenceTimer {
 struct RejectedStartActivates : ReferenceTimer {   // a rejected request leaves a timer running
     Result<void> start(Duration p, TimerMode m, Callback c) override {
         const auto r = ReferenceTimer::start(p, m, c);
-        if (!r && r.error().code == ErrorCode::INVALID_ARGUMENT && p.nanoseconds() > 0) ReferenceTimer::start(p, TimerMode::PERIODIC, Callback{&noop, nullptr});
+        if (!r && r.error().code == ErrorCode::INVALID_ARGUMENT && p.nanoseconds() > 0) (void)ReferenceTimer::start(p, TimerMode::PERIODIC, Callback{&noop, nullptr});
         return r;
     }
 };
@@ -314,7 +314,7 @@ struct WatchdogStartInternalError : ReferenceWatchdog {
     Result<void> start(Duration t) override { const auto r = ReferenceWatchdog::start(t); return r ? err<void>(ErrorCode::INTERNAL_ERROR, "x") : r; }
 };
 struct WatchdogRejectedStartRuns : ReferenceWatchdog {   // a rejected start leaves the watchdog running
-    Result<void> start(Duration t) override { const auto r = ReferenceWatchdog::start(t); if (!r && r.error().code == ErrorCode::INVALID_ARGUMENT) ReferenceWatchdog::start(Duration::from_milliseconds(1000)); return r; }
+    Result<void> start(Duration t) override { const auto r = ReferenceWatchdog::start(t); if (!r && r.error().code == ErrorCode::INVALID_ARGUMENT) (void)ReferenceWatchdog::start(Duration::from_milliseconds(1000)); return r; }
 };
 struct WatchdogKickFails : ReferenceWatchdog {            // a running watchdog cannot be kicked
     Result<void> kick() override { return err<void>(ErrorCode::INVALID_STATE, "x"); }
