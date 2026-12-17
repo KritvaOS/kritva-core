@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Coverage floor and make targets (KCI-CORE-07).** `COVERAGE_MIN_LINE` was 0, so `make coverage-check` could not
+  fail. It is now 97, a ratchet set from the lower of today's measurements (637 of 651 production lines, 97.8 %, in
+  CI; 627 of 632, 99.2 %, with GCC 13.3, which counts fewer lines), and the new
+  `kritva-core-coverage` job in `Kritva Core CI` runs `make coverage-check` (gcovr 8.9 in a temporary virtual
+  environment). `make test-unit` and `make test-integration` now build and run the CTests labelled `unit` (53) and
+  `integration` (7); `CMakeLists.txt` labels every test from its directory (also `contract`, `audit`, `install`) and
+  stops the configure for a compiled test it cannot label. `make docs-check` runs the README, API, compatibility and
+  security documentation checks. `make format` and `make format-check`, which printed a to-do and passed, are removed
+  (no formatter is configured); `make lint` now fails with `NOT_IMPLEMENTED` (recipe exit 3) instead of passing, and `make check` no
+  longer runs either. `make test-regression` and `make acceptance` still exit 3: no regression or acceptance suite
+  exists yet. README section 11 describes the targets and the new CI job.
 - **Messaging headers provisional (KCI-CORE-05).** `docs/compatibility/API_INVENTORY.md` now classes
   `messaging/message.hpp` and `messaging/topic.hpp` as `experimental` (provisional, decision D-INV-7) instead of
   `stable`: no transport and no second consumer exists, and the slice transport is an open program decision
