@@ -18,7 +18,7 @@ The public surface is every header installed from `include/kritva/core/` (`insta
 | `internal` | Visible because it is a header but not part of the supported surface. |
 | `test-only` | Support for tests; must not be installed. |
 
-R0.9 shipped every header below as part of its documented API and no header was released as experimental, deprecated or internal, so **every header is classified `stable`**. No other class is used: classes are not manufactured to populate the table. A header leaves `stable` only through the evolution and deprecation process defined by R1.0.
+R0.9 shipped every header below as part of its documented API and no header was released as experimental, deprecated or internal, so at the R1.0 baseline **every header was classified `stable`**. No other class is used unless a recorded decision says so: classes are not manufactured to populate the table. A header leaves `stable` only through the evolution and deprecation process defined by R1.0. Since then the two messaging headers are proposed as `experimental` (D-INV-7); the other 47 headers are `stable`. A header whose class is not `stable` says so in its own comment (`Stability: <class>`), and `scripts/audit/check_api_inventory.py` checks that the two agree.
 
 ## Sensitivity flags
 
@@ -55,8 +55,8 @@ Domain is the first path component under `include/kritva/core/` (`core` for the 
 | `health/health_state.hpp` | health | stable | - | - | Y | - | none | none |
 | `lifecycle/lifecycle.hpp` | lifecycle | stable | - | - | - | - | `lifecycle/LIFECYCLE.md` | maintained |
 | `lifecycle/lifecycle_state.hpp` | lifecycle | stable | - | - | Y | - | `lifecycle/LIFECYCLE.md` | maintained |
-| `messaging/message.hpp` | messaging | stable | - | - | - | - | none | none |
-| `messaging/topic.hpp` | messaging | stable | Y | - | - | - | none | none |
+| `messaging/message.hpp` | messaging | experimental | - | - | - | - | none | none |
+| `messaging/topic.hpp` | messaging | experimental | Y | - | - | - | none | none |
 | `platform/adapter.hpp` | platform | stable | Y | Y | Y | Y | `platform/PLATFORM_ADAPTER.md` | maintained |
 | `platform/boundary.hpp` | platform | stable | Y | Y | - | - | none | none |
 | `platform/clock.hpp` | platform | stable | - | - | - | - | none | none |
@@ -98,6 +98,7 @@ Domain is the first path component under `include/kritva/core/` (`core` for the 
 - **D-INV-3 — umbrella header.** `core.hpp` is classified `stable` as an include convenience; it carries no contract of its own beyond including the headers it names.
 - **D-INV-4 — package.** The CMake package `kritva_core` and target `kritva_core::kritva_core` are part of the public surface. Their version-selection behavior is classified by R10-004 and tested by R10-007; this inventory only records that they are in scope.
 - **D-INV-5 — no ABI claim.** Inventory and `stable` classification say nothing about binary compatibility. The ABI posture is decided by R10-003.
+- **D-INV-7 — messaging headers provisional (audit finding KCI-CORE-05).** `messaging/message.hpp` (`MessageHeader`) and `messaging/topic.hpp` (`Topic`) are classed `experimental`: provisional, public but not covered by the Core 1.x compatibility rules. No transport and no second consumer of these types exists yet, and the slice transport is an open program decision (KCI-X-06). They stay provisional until that decision lands; promoting them back to `stable` is a `Compatible` MINOR change made by evolution review (`VERSIONING_POLICY.md`). Their behavior and signatures are unchanged. This reclassification is itself a proposal under the evolution review of `VERSIONING_POLICY.md` section 5 and takes effect only when that review passes.
 - **D-INV-6 — documentation for 1.0 (R10-008).** Four stubs were promoted to full maintained pages because the frozen compatibility policy protects a client-facing contract that the header comments carried alone: `ERROR_CODES` (observable enumerator values), `COMPONENT` (the client-implemented `Component` interface), `PLATFORM_ADAPTER` (the client-implemented platform boundary) and `RUNTIME` (the Runtime contract). Each page restates the existing header contract and adds no semantics. The five other stubs and the 29 headers without a dedicated page remain header-contract-authoritative for R1.0; their structure is covered by the surface snapshot and the compile-time boundary test, and the remaining documentation is a post-1.0 backlog unless a future contract change makes a maintained page necessary. A public header is not a mandatory standalone API page.
 
 ## Requirement

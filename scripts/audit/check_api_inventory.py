@@ -26,7 +26,9 @@ Checks (deterministic, no network, standard library only):
   - every owning documentation reference is `none` or a page that exists and is listed in docs/api/API_INDEX.md,
     and the stated documentation status equals the status in the index (`none` pairs with `none`);
   - flag consistency with the header text: an Enum flag requires the word `enum`, a Virt flag requires `virtual`
-    (and a header containing `virtual` must carry it), a Thr flag requires the word `thread` (case-insensitive).
+    (and a header containing `virtual` must carry it), a Thr flag requires the word `thread` (case-insensitive);
+  - a header whose class is not `stable` says so in a `// Stability: <class>` comment line, and a header with such a
+    line is classed exactly that (the header and the inventory never disagree about a class).
 Exit status 0 when clean, 1 when any error is found. `--self-test` proves the audit detects deliberate defects.
 """
 import argparse
@@ -118,6 +120,10 @@ def audit(root):
                 errors.append(f"{header} declares virtual members but is not flagged Virt")
             if thr == "Y" and not re.search(r"thread", body, re.I):
                 errors.append(f"{header} is flagged Thr but does not mention threads")
+            marked = re.search(r"^//\s*Stability:\s*([a-z-]+)", body, re.M)
+            said = marked.group(1) if marked else "stable"
+            if said != stability:
+                errors.append(f"{header} is classed '{stability}' in the inventory but its stability comment says '{said}'")
     actual = installed_headers(root)
     for h in actual:
         if h not in seen:
@@ -162,6 +168,8 @@ def self_test(root):
         ("a Virt flag on a header without virtual members", lambda t: _edit(t, inv, r"(`capability/capability_id.hpp` \| capability \| stable \| - \| - \| - \| )-", r"\1Y"), "declares nothing virtual"),
         ("a virtual interface not flagged", lambda t: _edit(t, inv, r"(`runtime/component.hpp` \| runtime \| stable \| [Y-] \| [Y-] \| [Y-] \| )Y", r"\1-"), "not flagged Virt"),
         ("a Thr flag on a header that never mentions threads", lambda t: _edit(t, inv, r"(`capability/capability_id.hpp` \| capability \| stable \| - \| )-", r"\1Y"), "does not mention threads"),
+        ("a class other than stable without the header's stability comment", lambda t: _edit(t, inv, r"(`capability/capability_id.hpp` \| capability \| )stable", r"\1experimental"), "stability comment says 'stable'"),
+        ("a header stability comment the inventory does not match", lambda t: _edit(t, os.path.join("include", "kritva", "core", "capability", "capability_id.hpp"), r"^#pragma once", "// Stability: experimental\n#pragma once"), "stability comment says 'experimental'"),
         ("a stated total that is wrong", lambda t: _edit(t, inv, r"Total public headers: 49", "Total public headers: 50"), "stated total"),
         ("a missing total", lambda t: _edit(t, inv, r"\*\*Total public headers: 49\*\*", "total"), "does not state"),
     ]
