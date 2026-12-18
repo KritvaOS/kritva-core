@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Progress check fails on a stale snapshot (KCI-X-10).** `scripts/progress_report.py` is again a byte-identical copy
+  of the kritva-program template `tools/repo-templates/progress_report.py` (kritva-program PR #314). The stale limit
+  is the program's documented 60 days (D-165) instead of 14, and `make progress-check` and the `progress-check`
+  workflow now fail (exit 1) instead of warning when `status/program_snapshot.json` is more than 60 days old or its
+  `generated_at` cannot be read; `--write` still only warns. README updated. The snapshot is not refreshed here.
 - **GitHub Actions pinned by commit SHA (KCI-X-15).** The ten `uses:` references that named a tag (`actions/checkout@v5`,
   `actions/setup-python@v6`) in `readme-check`, `secret-scan`, `source-header-check`, `commit-message-check`,
   `status-report` and `contract-pin-check` now name the full commit SHA with the tag as a comment
