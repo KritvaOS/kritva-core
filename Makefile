@@ -356,10 +356,10 @@ acceptance: ## Acceptance gate (NOT_IMPLEMENTED: exits 3)
 # fetches or installs anything. Not mirrored: secret-scan (gitleaks).
 # PREFLIGHT_BASE is the branch the commits are compared with; run "git fetch origin" first.
 # PREFLIGHT_SKIP_BUILD=1 leaves out the build and test step (the pre-push hook does this for pushes that change no code).
-.PHONY: preflight preflight-commits readme-test commit-tests progress-check status-tests status-facts-check status-schema-check contract-pin-check hooks-install preflight-hook-on preflight-hook-off
+.PHONY: preflight preflight-commits readme-test commit-tests progress-check status-tests status-facts-check status-schema-check contract-pin-check action-pins hooks-install preflight-hook-on preflight-hook-off
 
 PREFLIGHT_BASE ?= origin/main
-PREFLIGHT_STEPS := check check-readme readme-test commit-tests preflight-commits contract-pin-check progress-check status-tests status-facts-check status-schema-check test
+PREFLIGHT_STEPS := check check-readme readme-test commit-tests preflight-commits action-pins contract-pin-check progress-check status-tests status-facts-check status-schema-check test
 
 preflight: ## Run the CI checks locally and report every failure (PREFLIGHT_BASE=origin/main)
 	@fail=""; \
@@ -385,6 +385,10 @@ preflight-commits: ## Check the commits since PREFLIGHT_BASE: message rules, com
 commit-tests: ## Run the commit checker and conflict-marker checker unit tests (same as the commit-message-check workflow)
 	@$(PYTHON) -m unittest discover -s tests/commit_message_check
 	@$(PYTHON) scripts/vendor/test_check_conflict_markers.py
+
+action-pins: ## Test the action-pin checker, then check that every GitHub Actions uses: is pinned to a commit SHA (same as the commit-message-check workflow)
+	@$(PYTHON) scripts/vendor/test_check_action_pins.py
+	@$(PYTHON) scripts/vendor/check_action_pins.py .github
 
 readme-test: ## Run the README checker unit tests (same as the readme-check workflow)
 	@$(PYTHON) -m unittest discover -s tests/readme_check
