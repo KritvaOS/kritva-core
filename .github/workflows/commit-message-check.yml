@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # File        : commit-message-check.yml
-# Description : GitHub Actions check of commit messages: no AI session trailers, the D-053 commit format, and no merge-conflict markers in changed files
+# Description : GitHub Actions check of commit messages: no AI session trailers, the D-053 commit format, no merge-conflict markers in changed files, and every action pinned to a commit SHA
 #
 # Component   : Infrastructure
 # Module      : Repository Security Controls
@@ -29,10 +29,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.12"
       - name: Test the commit checkers
@@ -50,3 +50,7 @@ jobs:
         run: |
           git rev-parse --verify --quiet "origin/${BASE_REF}^{commit}" >/dev/null || { echo "base origin/${BASE_REF} not fetched"; exit 2; }
           git diff --name-only --diff-filter=AMR -z "origin/${BASE_REF}" HEAD | xargs -0 -r python3 scripts/vendor/check_conflict_markers.py
+      - name: Test the action-pin checker (KCI-X-15)
+        run: python3 scripts/vendor/test_check_action_pins.py
+      - name: Check that every action is pinned to a commit SHA (KCI-X-15)
+        run: python3 scripts/vendor/check_action_pins.py .github

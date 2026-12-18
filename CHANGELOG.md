@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **GitHub Actions pinned by commit SHA (KCI-X-15).** The ten `uses:` references that named a tag (`actions/checkout@v5`,
+  `actions/setup-python@v6`) in `readme-check`, `secret-scan`, `source-header-check`, `commit-message-check`,
+  `status-report` and `contract-pin-check` now name the full commit SHA with the tag as a comment
+  (`@<sha> # v5.1.0`, `# v6.3.0`), the same SHAs kritva-sense, kritva-sim and kritva-standard pin. A ratchet at zero
+  keeps it that way: `commit-message-check` runs the self-test of `scripts/vendor/check_action_pins.py` and the
+  checker over `.github`, which fails on any `uses:` that is not a full SHA with a version comment (local `./`
+  actions and `docker://` digests pass). `make preflight` runs the same check as `action-pins`.
 - **Coverage floor and make targets (KCI-CORE-07).** `COVERAGE_MIN_LINE` was 0, so `make coverage-check` could not
   fail. It is now 97, a ratchet set from the lower of today's measurements (637 of 651 production lines, 97.8 %, in
   CI; 627 of 632, 99.2 %, with GCC 13.3, which counts fewer lines), and the new
