@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Progress check fails on a stale snapshot (KCI-X-10).** `scripts/progress_report.py` is again a byte-identical copy
+  of the kritva-program template `tools/repo-templates/progress_report.py` (kritva-program PR #314). The stale limit
+  is the program's documented 60 days (D-165) instead of 14, and `make progress-check` and the `progress-check`
+  workflow now fail (exit 1) instead of warning when `status/program_snapshot.json` is more than 60 days old or its
+  `generated_at` cannot be read; `--write` still only warns. README updated. The snapshot is not refreshed here.
 - **Coverage floor and make targets (KCI-CORE-07).** `COVERAGE_MIN_LINE` was 0, so `make coverage-check` could not
   fail. It is now 97, a ratchet set from the lower of today's measurements (637 of 651 production lines, 97.8 %, in
   CI; 627 of 632, 99.2 %, with GCC 13.3, which counts fewer lines), and the new
