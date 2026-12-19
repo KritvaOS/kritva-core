@@ -2,7 +2,7 @@
   "baseline_tasks": {
     "accepted_tasks": 1,
     "baseline_tasks": 1,
-    "rows": 2
+    "rows": 3
   },
   "evidence_notes": [],
   "execution": {
@@ -28,6 +28,12 @@
       "point": 5,
       "rows": 1
     },
+    "M3": {
+      "accepted": 0,
+      "baseline": 0,
+      "point": 8,
+      "rows": 1
+    },
     "M8": {
       "accepted": 0,
       "baseline": 0,
@@ -37,8 +43,10 @@
   },
   "program": {
     "baseline_approved": true,
-    "baseline_version": 12,
-    "generated_at": "2026-11-08T12:16:37Z",
+    "baseline_version": 20,
+    "generated_at": "2026-12-19T07:01:45Z",
+    "release_evaluated_at": "2026-12-19T07:01:45Z",
+    "release_scope": "program",
     "release_state": "NOT_READY",
     "view": "https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md"
   },
@@ -153,6 +161,15 @@
       "milestone": "M8",
       "title": "Core release and security review",
       "weight": 6
+    },
+    {
+      "accepted": false,
+      "execution": "NOT_STARTED",
+      "id": "PROPOSED-NEW-CORE-004",
+      "kind": "planned",
+      "milestone": "M3",
+      "title": "Platform security contract, interface only (D-230)",
+      "weight": 8
     }
   ],
   "titles": {

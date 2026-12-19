@@ -2,15 +2,15 @@
 
 # Progress: KritvaOS/kritva-core
 
-Derived snapshot of the kritva-program status view, taken 2026-11-08T12:16:37Z at baseline v12 (APPROVED). It can lag the program. The program view is the record: [https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md).
+Derived snapshot of the kritva-program status view, taken 2026-12-19T07:01:45Z at baseline v20 (APPROVED). It can lag the program. The program view is the record: [https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/tracking/STATUS_VIEW.md).
 
 This repository sends facts only and earns no program credit by itself. Acceptance is decided by kritva-program, and this file never approves anything.
 
 ## Accepted progress
 
 ```text
-Accepted weight: 76.1%  (35 / 46 weight, 10 of 12 tasks)
-███████████████░░░░░
+Accepted weight: 64.8%  (35 / 54 weight, 10 of 13 tasks)
+█████████████░░░░░░░
 ```
 
 Accepted weight over total weight, where total covers completed Foundation work, baselined V2 tasks and owner-approved V2 planning tasks that are not baselined yet. Planning-only tasks are in the total and earn nothing until they are baselined and accepted. Weights are estimates.
@@ -22,8 +22,9 @@ Accepted weight over total weight, where total covers completed Foundation work,
 | Foundation (PRE_V2) | `████████████████████` | 30 / 30 | 100.0% |
 | M0 Foundation | `████████████████████` | 5 / 5 | 100.0% |
 | M2 Build & Artifact | `░░░░░░░░░░░░░░░░░░░░` | 0 / 5 | 0.0% |
+| M3 Control Plane | `░░░░░░░░░░░░░░░░░░░░` | 0 / 8 | 0.0% |
 | M8 Production | `░░░░░░░░░░░░░░░░░░░░` | 0 / 6 | 0.0% |
-| **All** | `███████████████░░░░░` | **35 / 46** | **76.1%** |
+| **All** | `█████████████░░░░░░░` | **35 / 54** | **64.8%** |
 
 Milestone dates are owner-approved planning dates in the program, not delivery commitments.
 
@@ -51,6 +52,7 @@ Owner-approved V2 planning scope that is not in the baseline yet. Weights are es
 | Task | Title | Milestone | Estimated weight | Execution | Acceptance |
 |---|---|---|---|---|---|
 | `PROPOSED-NEW-CORE-002` | Core build and artifact integration | M2 | 5 | NOT_STARTED | NOT BASELINED |
+| `PROPOSED-NEW-CORE-004` | Platform security contract, interface only (D-230) | M3 | 8 | NOT_STARTED | NOT BASELINED |
 | `PROPOSED-NEW-CORE-003` | Core release and security review | M8 | 6 | NOT_STARTED | NOT BASELINED |
 
 ## Four states, kept apart
@@ -59,7 +61,7 @@ Owner-approved V2 planning scope that is not in the baseline yet. Weights are es
 |---|---|---|
 | Execution | 10 of 10 baselined tasks reported COMPLETE by this repository | this repository's own report |
 | Evidence | no evidence gap recorded for this repository in the program's evidence health | the program's CI run verification |
-| Acceptance | 35 / 46 weight (bar above) | kritva-program approvals |
-| Release readiness | NOT_READY for the program; this progress figure is not readiness | program gates |
+| Acceptance | 35 / 54 weight (bar above) | kritva-program approvals |
+| Release readiness | Program-level only: NOT_READY, evaluated 2026-12-19T07:01:45Z (READY means no open program release gate and every baseline task credited). It is not this repository's or any deliverable's readiness, and this progress figure is not readiness | program gates |
 
 Reported execution is not acceptance, and a bar is not release readiness. Refresh this file by running `tools/publish_repo_progress.py` in kritva-program and merging the resulting pull request here.
