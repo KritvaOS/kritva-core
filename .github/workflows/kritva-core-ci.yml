@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   kritva-core-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
 
     steps:
@@ -53,7 +53,7 @@ jobs:
   # the release gate records. Tests keep assert() active in Release (CMakeLists.txt).
   kritva-core-variant:
     name: kritva-core-${{ matrix.variant }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -98,10 +98,10 @@ jobs:
           ctest --output-on-failure
 
   # Line coverage of the production code (include/, src/) must not fall below the ratchet
-  # COVERAGE_MIN_LINE in the Makefile (KCI-CORE-07). gcovr is pinned and installed into a
+  # COVERAGE_MIN_LINE in the Makefile (KCI-CORE-07). gcovr is pinned with hashes and installed into a
   # throwaway virtual environment; it is a CI tool, not a dependency of the library.
   kritva-core-coverage:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
 
     steps:
@@ -113,7 +113,7 @@ jobs:
       - name: Install gcovr
         run: |
           python3 -m venv "$RUNNER_TEMP/coverage-venv"
-          "$RUNNER_TEMP/coverage-venv/bin/python" -m pip install gcovr==8.9
+          "$RUNNER_TEMP/coverage-venv/bin/python" -m pip install --disable-pip-version-check --no-deps --require-hashes -r scripts/ci/requirements-coverage.txt
 
       - name: Toolchain versions (the floor depends on them)
         run: |
