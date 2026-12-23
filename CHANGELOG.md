@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **VERSION corrected to 0.1.0 and checked against release tags (KCI-CORE-04).** `VERSION` and the CMake project
+  version said 1.0.0 while the preview tag `v0.1.0` (D-212, "not a stable release") marks the current line. By Owner
+  decision of 2026-12-22 both are now 0.1.0; the README version statement, its `find_package(kritva_core 0.1 ...)`
+  example and the install consumer's default request (`tests/install/consumer/CMakeLists.txt`, now 0.1) follow it.
+  New `scripts/release/check_version_tag.py` (stdlib only, with a self-test) checks that `VERSION`, the CMake project
+  version and the README agree and, given a tag, that a tag starting with `v` is exactly `v` + `VERSION`; other tags,
+  such as the `kritva-core-r0.2` to `kritva-core-r1.0` history tags, are reported and not checked. The new
+  `version-check` workflow runs it on every push (tag pushes included) and pull request; `make version-check` runs it
+  locally and in `make preflight`. It is not a required check. No tag is created, moved or deleted; the 1.0.0 section
+  below and the R1.0 planning records are history and are unchanged. `docs/compatibility/VERSIONING_POLICY.md` still
+  names 1.0.0 as the first release it governs; how it applies to 0.1.0 is an open Owner decision.
 - **Progress check fails on a stale snapshot (KCI-X-10).** `scripts/progress_report.py` is again a byte-identical copy
   of the kritva-program template `tools/repo-templates/progress_report.py` (kritva-program PR #314). The stale limit
   is the program's documented 60 days (D-165) instead of 14, and `make progress-check` and the `progress-check`

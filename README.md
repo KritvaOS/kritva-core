@@ -49,7 +49,7 @@ Core is an API-first, platform-independent library. Platform implementations are
 
 **Core does not own** Linux/PREEMPT_RT, FreeRTOS, STM32/TI BSPs, ROS 2/DDS, EtherCAT, vendor drivers or robot algorithms. Do not add them here; propose the boundary first ([AGENTS.md](AGENTS.md)).
 
-**Implementation state.** IMPLEMENTED: the library at version 1.0.0 (see [VERSION](VERSION)): 49 public headers under `include/kritva/core/` (inventoried in [docs/compatibility/API_INVENTORY.md](docs/compatibility/API_INVENTORY.md)), eight source files under `src/`, and unit, contract, integration, platform-conformance, install and compatibility tests under `tests/`. PROPOSED or planning-only: the later phases listed as P1 and beyond in [REQUIREMENTS.md](REQUIREMENTS.md). NOT IMPLEMENTED as real checks: source formatting (no target) and static analysis (`make lint` fails with NOT_IMPLEMENTED); `make test-regression` and `make acceptance` also fail with NOT_IMPLEMENTED (see section 11). A published tag or a "RELEASED" line in the planning records is the repository's own record; it is not central acceptance by kritva-program and does not make the library safe or fit for any robot (see section 13).
+**Implementation state.** IMPLEMENTED: the library at version 0.1.0 (see [VERSION](VERSION)): 49 public headers under `include/kritva/core/` (inventoried in [docs/compatibility/API_INVENTORY.md](docs/compatibility/API_INVENTORY.md)), eight source files under `src/`, and unit, contract, integration, platform-conformance, install and compatibility tests under `tests/`. PROPOSED or planning-only: the later phases listed as P1 and beyond in [REQUIREMENTS.md](REQUIREMENTS.md). NOT IMPLEMENTED as real checks: source formatting (no target) and static analysis (`make lint` fails with NOT_IMPLEMENTED); `make test-regression` and `make acceptance` also fail with NOT_IMPLEMENTED (see section 11). A published tag or a "RELEASED" line in the planning records is the repository's own record; it is not central acceptance by kritva-program and does not make the library safe or fit for any robot (see section 13).
 
 ## 2. Position in the KritvaOS Ecosystem
 
@@ -128,7 +128,7 @@ cmake --install build --prefix <prefix>      # or: make install PREFIX=<prefix>
 Downstream CMake projects consume the installed package:
 
 ```cmake
-find_package(kritva_core 1.0 CONFIG REQUIRED)   # add <prefix> to CMAKE_PREFIX_PATH
+find_package(kritva_core 0.1 CONFIG REQUIRED)   # add <prefix> to CMAKE_PREFIX_PATH
 target_link_libraries(my_target PRIVATE kritva_core::kritva_core)
 ```
 
@@ -172,7 +172,7 @@ Evidence has types that are not interchangeable (a software test result, an audi
 
 ## 11. Build, Test, Regression and Validation
 
-CI runs eight separate workflows (below). `make check` is the local pre-PR command; it is not the same as CI.
+CI runs nine separate workflows (below). `make check` is the local pre-PR command; it is not the same as CI.
 
 | Workflow | Trigger | What it runs |
 |---|---|---|
@@ -184,6 +184,7 @@ CI runs eight separate workflows (below). `make check` is the local pre-PR comma
 | `secret-scan` | push to `main`; pull requests; manual dispatch | gitleaks over the git history |
 | `contract-pin-check` | every push; pull requests | `python3 scripts/contract/check_contract_pin.py --verify-git` (the engineering contract matches its pin) |
 | `progress-check` | pull requests; push to `main` | `python3 scripts/progress_report.py --check` (the progress report matches its snapshot, and the snapshot is at most 60 days old) |
+| `version-check` | every push, including tag pushes; pull requests | the self-test of `scripts/release/check_version_tag.py`, then that check: [VERSION](VERSION), the CMake project version and the README version statement and `find_package` example agree; on a tag push, a tag starting with `v` must be exactly `v` + `VERSION` (other tags, such as the `kritva-core-r*` history tags, are reported and not checked). Not a required check |
 
 | Command | Effect | Notes |
 |---|---|---|
@@ -195,7 +196,7 @@ CI runs eight separate workflows (below). `make check` is the local pre-PR comma
 | `make docs-check` | check | `check-readme`, `api-docs-check`, `compat-policy-check` and `security-docs-check`: documentation structure and references, not content accuracy |
 | `make lint`, `make test-regression`, `make acceptance` | not implemented | print `NOT_IMPLEMENTED` and fail (the recipe exits 3; `make` reports `Error 3`), never a pass (no clang-tidy or cppcheck configuration, no regression or acceptance suite yet); there is no formatting target |
 | `make check` | check | runs the header and audit targets; it does not run CTest, formatting or static analysis |
-| `make preflight` | generate (writes `build/`) | the CI checks that run on this machine, locally: the header and audit checks (`make check`), the README check and its tests, the commit checker tests and the commit checks over your branch commits, the contract pin check, the progress report check, the status generator tests, the status facts check, the status schema check and the CMake build with CTest (`make test`); lists every failure; run `git fetch origin` first; it does not run `secret-scan` and does not replace CI |
+| `make preflight` | generate (writes `build/`) | the CI checks that run on this machine, locally: the header and audit checks (`make check`), the README check and its tests, the commit checker tests and the commit checks over your branch commits, the version check (`make version-check`; `TAG=vX.Y.Z` also checks a tag), the contract pin check, the progress report check, the status generator tests, the status facts check, the status schema check and the CMake build with CTest (`make test`); lists every failure; run `git fetch origin` first; it does not run `secret-scan` and does not replace CI |
 | `make hooks-install`, `make preflight-hook-off` | modify | `hooks-install` makes `git push` run `make preflight` in this clone; `preflight-hook-off` turns that off (`git push --no-verify` skips it once) |
 | `make coverage`, `make coverage-check` | generate (writes a coverage build and report) | `coverage-check` fails below `COVERAGE_MIN_LINE` (97 % of production lines, a ratchet set from the lower of today's measurements: 97.8 % in CI, 99.2 % with GCC 13.3; raise it, never lower it); CI runs it (`kritva-core-coverage`) |
 | `make api-surface-update` | modify (regenerates the API surface snapshot) | a deliberate change; needs an evolution review |
@@ -219,7 +220,7 @@ Core is a software library with no actuators or hardware. It is not a safety-cer
 
 ## 14. Release and Versioning
 
-The version is in [VERSION](VERSION) and the release notes in [CHANGELOG.md](CHANGELOG.md). Versioning, compatibility and deprecation rules are in [docs/compatibility/VERSIONING_POLICY.md](docs/compatibility/VERSIONING_POLICY.md) and the related policy pages; releases are tagged `kritva-core-r*`. A release is complete only when the milestone's release gate is met, not when code is merged. This README records no release state beyond pointing to those records.
+The version is in [VERSION](VERSION) and the release notes in [CHANGELOG.md](CHANGELOG.md). Versioning, compatibility and deprecation rules are in [docs/compatibility/VERSIONING_POLICY.md](docs/compatibility/VERSIONING_POLICY.md) and the related policy pages; releases are tagged `kritva-core-r*`. `VERSION` was corrected from 1.0.0 to 0.1.0 by Owner decision of 2026-12-22 (audit finding KCI-CORE-04), to match the preview tag `v0.1.0`; the R1.0 release records and the `kritva-core-r*` tags are unchanged. `VERSIONING_POLICY.md` still names 1.0.0 as the first release it governs and the 0.x line as carrying no compatibility promise; how the policy applies to 0.1.0 is open for the Owner. The `version-check` workflow (section 11) fails a `v*` tag that is not `v` + `VERSION`. A release is complete only when the milestone's release gate is met, not when code is merged. This README records no release state beyond pointing to those records.
 
 ## 15. Ownership and Escalation
 
