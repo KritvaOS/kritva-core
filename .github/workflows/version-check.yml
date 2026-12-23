@@ -1,0 +1,49 @@
+#==============================================================================
+# Copyright (c) 2026 Kritva Robotics Private Limited.
+# SPDX-License-Identifier: Apache-2.0
+#
+# File        : version-check.yml
+# Description : Check that VERSION, the CMake project version and README agree, and that a v* tag equals v + VERSION
+#
+# Component   : Infrastructure
+# Module      : Release Version Check
+# Layer       : Development Infrastructure
+#
+# Requirements: N/A - audit finding KCI-CORE-04 (Owner decision: VERSION-to-tag consistency check)
+# API         : GitHub Actions workflow
+#
+# Author      : KritvaOS
+# Created     : 23-12-2026
+#==============================================================================
+
+# version-check.yml: "push" has no branch or tag filter, so it runs for branch pushes and for tag pushes.
+# On a tag push github.ref is refs/tags/<name> and the script also checks the tag: a tag starting with "v" must be
+# exactly "v" + VERSION; any other tag (the kritva-core-r* history tags) is reported and not checked.
+# On a branch push or a pull request only the declared versions are checked. The workflow only reads files;
+# it creates, moves and deletes no tag. It is not a required check: that is a ruleset setting for the Owner.
+name: version-check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  version-check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12.16"
+      - name: Self-test of the version check
+        run: python3 -m unittest scripts/release/test_check_version_tag.py -v
+      - name: Check the declared versions, and the tag on a tag push
+        env:
+          GIT_REF: ${{ github.ref }}
+        run: python3 scripts/release/check_version_tag.py --github-ref "$GIT_REF"
