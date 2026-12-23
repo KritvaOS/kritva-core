@@ -4,6 +4,15 @@
 
 DESIGN PHASE — PROPOSED (kritva-program D-232). Not approved, not scoped, not implemented.
 
+### Direction note — 2026-12-23
+
+Recorded from the Owner instruction of 2026-12-22 (17:20 UTC), audit finding KCI-X-04. The Owner's words: "Continue identity/authorization R11 as design phase only, with Motion first consumer."
+
+- The design phase continues. No implementation is authorized: no header, source file, test, schema, test vector or release is started by this note.
+- The first consumer is kritva-motion (Motion contract section 16, see Objective).
+- The design-record acceptance criteria are open and are to be set by the Owner. `R11_ACCEPTANCE_CRITERIA.md` stays a proposal; this note approves nothing in it or in `R11_DESIGN_CONSULT.md`.
+- No status changes: the milestone stays DESIGN PHASE — PROPOSED and every R11 task stays PROPOSED (`planning/TASKS.md`).
+
 ## Objective
 
 Give Kritva capabilities one shared, approved way to name *who* is making a request and to ask a platform-supplied verifier whether an identity assertion holds, without putting any security mechanism into Core.
