@@ -356,10 +356,10 @@ acceptance: ## Acceptance gate (NOT_IMPLEMENTED: exits 3)
 # fetches or installs anything. Not mirrored: secret-scan (gitleaks).
 # PREFLIGHT_BASE is the branch the commits are compared with; run "git fetch origin" first.
 # PREFLIGHT_SKIP_BUILD=1 leaves out the build and test step (the pre-push hook does this for pushes that change no code).
-.PHONY: preflight preflight-commits readme-test commit-tests progress-check status-tests status-facts-check status-schema-check contract-pin-check action-pins hooks-install preflight-hook-on preflight-hook-off
+.PHONY: preflight preflight-commits readme-test commit-tests version-check progress-check status-tests status-facts-check status-schema-check contract-pin-check action-pins hooks-install preflight-hook-on preflight-hook-off
 
 PREFLIGHT_BASE ?= origin/main
-PREFLIGHT_STEPS := check check-readme readme-test commit-tests preflight-commits action-pins contract-pin-check progress-check status-tests status-facts-check status-schema-check test
+PREFLIGHT_STEPS := check check-readme readme-test commit-tests preflight-commits action-pins version-check contract-pin-check progress-check status-tests status-facts-check status-schema-check test
 
 preflight: ## Run the CI checks locally and report every failure (PREFLIGHT_BASE=origin/main)
 	@fail=""; \
@@ -392,6 +392,10 @@ action-pins: ## Test the action-pin checker, then check that every GitHub Action
 
 readme-test: ## Run the README checker unit tests (same as the readme-check workflow)
 	@$(PYTHON) -m unittest discover -s tests/readme_check
+
+version-check: ## Test the version check, then check VERSION, the CMake project version and README agree (same as the version-check workflow; TAG=vX.Y.Z also checks a tag)
+	@$(PYTHON) -m unittest scripts/release/test_check_version_tag.py
+	@$(PYTHON) scripts/release/check_version_tag.py $(if $(TAG),--tag "$(TAG)")
 
 progress-check: ## Check the progress report against its snapshot (same as the progress-check workflow)
 	@$(PYTHON) scripts/progress_report.py --check
