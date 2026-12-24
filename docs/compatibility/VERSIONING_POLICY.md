@@ -2,6 +2,7 @@
 
 **Status:** defined by KF-CORE-R10-004 (CORE-COMPAT-005, CORE-COMPAT-006, CORE-COMPAT-007). Normative for the Core 1.x line once KF-CORE-R10-001..005 are accepted and the R10 API / Compatibility Review has frozen it.
 **Authority:** this page maps the change classes of `COMPATIBILITY_POLICY.md` to release impact, fixes the evolution rules for enumerations, error codes, virtual interfaces and public constants, defines the review process for changing a stable item and states the installed-package version-selection rule. Binary compatibility is out of scope (`ABI_POLICY.md`); deprecation and migration are defined by R10-005.
+**Amended:** 2026-12-24 by Owner decision (audit finding KCI-CORE-04); see section 2A. The text of sections 1 to 10 is kept as accepted in KF-CORE-R10. Where section 2A differs from it, section 2A governs.
 
 ## 1. Purpose
 
@@ -21,6 +22,26 @@ The release tag is `kritva-core-rMAJOR.MINOR` for a release whose PATCH is `0` a
 | 1.2.3 | `kritva-core-r1.2.3` |
 
 The 0.x line (R0.2 to R0.9) predates this policy and carries no compatibility promise; `1.0.0` is the first release the policy governs.
+
+### 2A. Amendment of 2026-12-24: the preview line and governed releases
+
+*Added after acceptance by Owner decision of 2026-12-24 (audit finding KCI-CORE-04). It is not part of the KF-CORE-R10-004 text accepted in R1.0, which is kept above unchanged.*
+
+**Current version.** `VERSION` and the CMake project version are `0.1.0` (Owner decision of 2026-12-22). A 0.x version is a preview. A preview carries no stable compatibility promise. Sections 3 to 5 still say how a change is classified and reviewed, but a preview may change any item in any release without a MAJOR increment, and a client must not rely on a stable item staying compatible from one preview to the next. Section 6 still describes what the installed package does; for a 0.x install it is a selection rule, not a compatibility promise.
+
+**The preview line.** `0.1.0` continues the preview line that kritva-program D-212 opened with the tag `v0.1.0`. D-212 made that tag "a preview evidence tag for the existing draft engineering contract, not a stable release or a freeze of future contract revisions", on the accepted task package commit `8ac173f8a331ed15e3180126d199482040b70964`.
+
+**R0.2 to R1.0.** The releases KF-CORE-R02 to KF-CORE-R10 and their tags `kritva-core-r0.2` to `kritva-core-r1.0` are milestone release records. Each stays as recorded in `planning/MILESTONE_STATUS.md`, its release records and `CHANGELOG.md`, with the version it carried then (0.2.0 to 0.9.0, and 1.0.0 for R1.0). No tag is moved, deleted or recreated, and no record is rewritten. The R1.0 release itself is unchanged: its tagged tree is what that release recorded, under the contract accepted with it. Later commits of `main` are previews: they do not continue the R1.0 numbering and do not extend the Core 1.x compatibility promise. The `kritva-core-rMAJOR.MINOR[.PATCH]` scheme of section 2 is closed: it names only the tags that already exist, and no new `kritva-core-r*` tag is created.
+
+**Tags.** Core tags follow the program standard (kritva-program `v2/planning/ACCEPTANCE_STANDARD.md`, section 5): an annotated tag on the exact released commit. A tag name names one commit and is never moved, deleted or reused.
+
+**Governed releases.** A governed release is a tag that meets all of these: its name is exactly `vMAJOR.MINOR.PATCH`, digits only, with nothing after PATCH; it equals `v` + `VERSION` at the tagged commit; its MAJOR is 2 or more; and the Owner has approved that release as a governed release. Every other `v` tag is a preview, whatever its MAJOR: a `v0.y.z` tag, a tag with a pre-release suffix such as `-rc.1`, and a program milestone tag `vX.Y.Z-milestone.v2-mN`. A preview never becomes a governed release.
+
+**The first governed release.** The first release governed by this policy is version `2.0.0`, tagged `v2.0.0`. It is created only after the Owner approves it as the stable boundary; for Core, that release takes the place of the program standard's "v1.0.0 approved stable boundary" (kritva-program decision D-242). Version 1.0.0 is not used again, because it already names the R1.0 release of a different tree. No other 1.x number is used either: under section 3, a 1.0.1 or 1.1.0 would claim compatibility with R1.0, and under section 6 a consumer that asked for R1.0 would accept it, while the previews after R1.0 make no such claim and have not been reviewed against R1.0. From 2.0.0 on, the rules that sections 3 to 6 and the other pages under `docs/compatibility/` state for the Core 1.x line apply to the Core 2.x line. Until then, where those pages speak of the Core 1.x line, they describe the R1.0 release and do not apply to the previews.
+
+**The existing `v0.1.0` tag.** `v0.1.0` marks commit `8ac173f`, where `VERSION` still said 1.0.0. The `0.1.0` tree now on `main` is a later and different tree. So `v0.1.0` is not moved to the current tree, and the current tree is not tagged `v0.1.0`. Before a later tree is tagged, the Owner sets a new preview version in `VERSION` and the CMake project version, and the tag is `v` + that version.
+
+**Preview and governed releases stay distinct.** A preview tag's message says that it is a preview and not a stable release, as the `v0.1.0` message does. A preview is never described as a governed or stable release.
 
 ## 3. Release impact
 
