@@ -19,8 +19,34 @@ name: Kritva Core CI
 
 on:
   push:
+    paths-ignore:
+      - '**/*.md'
+      - '**/*.rst'
+      - '**/*.adoc'
+      - '**/*.txt'
+      - 'README*'
+      - 'docs/**'
+      - 'doc/**'
+      - 'documentation/**'
+      - 'architecture/**'
+      - 'planning/**'
+      - 'audit/**'
+      - 'status/**'
   pull_request:
 
+    paths-ignore:
+      - '**/*.md'
+      - '**/*.rst'
+      - '**/*.adoc'
+      - '**/*.txt'
+      - 'README*'
+      - 'docs/**'
+      - 'doc/**'
+      - 'documentation/**'
+      - 'architecture/**'
+      - 'planning/**'
+      - 'audit/**'
+      - 'status/**'
 permissions:
   contents: read
 
