@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **R11: a verifier states whether it detects replay (KF-CORE-R11-001).** `security::VerifierDeclaration` gains
+  `detects_replay`, false by default, so a verifier that says nothing counts as one that accepts a used assertion again
+  until it expires (CORE-SECIF-003, SD-R11-12). Core still detects no replay itself. The headers are `experimental` and
+  unreleased. The R11 review records follow; they still hold no verdict.
 - **R11 audience rule: a consumer that does not name itself is refused (KF-CORE-R11-001).** `evaluate_claims()` used to
   accept an assertion meant for another consumer when the context set no `expected_audience`. It now rejects an
   assertion that carries audiences with `INVALID` in that case (CORE-SECIF-005, SD-R11-07). The new

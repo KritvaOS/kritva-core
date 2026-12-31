@@ -60,6 +60,8 @@ A caller has an identity only in the first row. The `bool` of the `Result` alone
 
 **Declaration.** `declaration()` states the skew and the revocation source with its freshness bound. `REVOKED` promises only what that source reported at the time. A consumer that needs a tighter bound checks the declaration.
 
+`detects_replay` states whether the verifier refuses an assertion it has already verified, which it reports as `INVALID`. It is `false` unless the verifier says otherwise, so a verifier that says nothing counts as one that does not detect it. `true` promises this for as long as the assertion could still be accepted, also after a restart, and for this verifier only.
+
 ## 4. Ownership and lifetime
 
 The integrator owns the verifier and passes a non-owning reference; the verifier outlives every such reference. The context refers to its clock and does not own it. Results, rejections and principals are independent values. The proof view is valid only for the call.
@@ -93,6 +95,7 @@ Classed `experimental` in `docs/compatibility/API_INVENTORY.md` until the KF-COR
 - **A verified identity is not an authorized one.** The consumer decides what a principal may do. Core decides nothing (`docs/security/SECURITY_DECISIONS.md`, SD-R09-05).
 - **Treat "could not decide" as "not verified".** Never retry it into a success or fall back to trusting the assertion.
 - A `Principal` records a past check. It does not expire and does not notice a later revocation, so verify again where that matters.
+- A consumer that must not act twice on one assertion checks `declaration().detects_replay` before it relies on the verifier for that. If it is `false`, a captured assertion and its proof can be used again until they expire. Core cannot check that the declaration is true.
 - The private constructor guards against mistakes. It does not protect against hostile code in the same process.
 - Set `expected_audience` to the consumer's own name. Without it, an assertion that names audiences is refused, because it may be meant for another consumer. `allow_any_audience` gives that protection up: use it only where every consumer of the issuer may act on every assertion.
 

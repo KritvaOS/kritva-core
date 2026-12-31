@@ -87,8 +87,13 @@ public:
         if (declared.revocation && contains(revoked_assertions, assertion.assertion_id)) {
             return reject(VerificationOutcome::REVOKED, "reported revoked by " + declared.revocation->source);
         }
+        const std::pair used{assertion.issuer, assertion.assertion_id};
+        if (declared.detects_replay && std::ranges::find(verified_, used) != verified_.end()) {
+            return reject(VerificationOutcome::INVALID, "the assertion has already been used");
+        }
         const auto principal = establish(assertion, kind);
         if (!principal) return R::failure(principal.error());
+        if (declared.detects_replay) verified_.push_back(used);      // only a success uses an assertion up
         return R::success(VerificationResult::verified(principal.value(), at));
     }
 
@@ -98,6 +103,7 @@ private:
     static bool contains(const std::vector<std::string>& list, const std::string& item) {
         return std::find(list.begin(), list.end(), item) != list.end();
     }
+    std::vector<std::pair<std::string, std::string>> verified_;      ///< in memory: enough for a test, not for a real verifier
 };
 
 } // namespace kritva::core::security::test

@@ -43,6 +43,7 @@ struct RevocationDeclaration {
 struct VerifierDeclaration {
     Duration allowed_clock_skew{};                       ///< the skew it applies to expires_at and not_before
     std::optional<RevocationDeclaration> revocation{};   ///< absent: it checks no revocation and never reports REVOKED
+    bool detects_replay{false};                          ///< whether it refuses an assertion it has already accepted; see verify()
 };
 
 //------------------------------------------------------------------------------
@@ -74,10 +75,17 @@ struct VerifierDeclaration {
 //     - returns the evaluated_at that evaluate_claims() gave it.
 //   When several rejections apply, which one is reported is up to the implementation,
 //   except that a malformed assertion is always MALFORMED. Replay detection, if any,
-//   is the implementation's and is reported as INVALID.
+//   is the implementation's and is reported as INVALID. It states in its declaration
+//   whether it does this. detects_replay == true promises that once this verifier has
+//   verified an assertion (issuer and assertion_id together), it does not verify it
+//   again for as long as the assertion could still be accepted, also after a restart.
+//   A verifier that cannot keep that promise leaves it false. The promise covers this
+//   verifier only, not another one that accepts the same assertions.
 //
 // declaration()
 //   What the implementation applies. It does not change while the verifier is in use.
+//   What it leaves out counts as not done: a declaration that says nothing about
+//   replay says that a used assertion can be used again until it expires.
 //   Core never reads it. REVOKED promises only that the declared source reported the
 //   revocation at the time of the call, within the freshness it declares.
 //

@@ -48,7 +48,7 @@ No security implementation is implied by this document.
 | Audience omitted where the consumer needs it | A missing audience is refused by default. So is an assertion that names audiences when the consumer forgets to name its own; accepting any audience takes an explicit setting (`SD-R11-07`). Tested. |
 | The assertion used as a bearer credential | It has no field for a proof, unknown members are rejected, and holding one gives no access (`SD-R11-02`, `SD-R11-03`). |
 | The proof leaking through logs or errors | Messages never contain input values; Core never handles the proof (`SD-R11-03`). The verifier implementation and the binding must keep to the same rule. |
-| Replay of a valid assertion | Not prevented by Core. `assertion_id` and a short validity allow a verifier to detect it, which reports `INVALID`. |
+| Replay of a valid assertion | Not prevented by Core. `assertion_id` and a short validity allow a verifier to detect it, which reports `INVALID`. Each verifier declares whether it does, and one that says nothing counts as not detecting it (`SD-R11-12`); tested. Core cannot check that a declaration is true. |
 | A permission identifier treated as a grant | The type checks syntax only and converts to nothing (`SD-R11-09`). |
 | Existing consumers broken by reaching the verifier through `IPlatformAdapter` | The adapter and the context are unchanged; the surface snapshot shows additions only (`SD-R11-10`). |
 | Core gaining a mechanism or background work through this contract | No implementation is shipped; the production audits reject threading, network and third-party headers (`SD-R11-01`, `SD-R11-10`). |

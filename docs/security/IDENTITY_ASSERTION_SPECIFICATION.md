@@ -76,6 +76,7 @@ A verifier takes the assertion, the proof and a context: the current UTC time, o
 - A verifier MAY allow clock skew. It is the verifier's own configuration, applied to both ends: expired when `now - skew >= expires_at`, not yet valid when `now + skew < not_before`. A caller cannot set it.
 - `issued_at` decides nothing.
 - A malformed document is always `MALFORMED`. When several other outcomes apply, which one is reported is up to the verifier.
+- A verifier MUST state whether it refuses an assertion that it has already verified, identified by `issuer` and `assertion_id`. It reports such an assertion as `INVALID`. A verifier that states nothing MUST be taken as one that does not detect it, so the assertion can be used again until it expires.
 - `REVOKED` promises only what the revocation source reported at that moment, within the freshness the verifier declares.
 
 The principal kinds are `SERVICE`, `OPERATOR` and `DEVICE`. The kind is never a member of the assertion. A binding that carries an outcome or a kind in JSON uses exactly these strings; the schema defines them under `$defs`.

@@ -141,6 +141,32 @@ void test_declaration_states_skew_and_revocation() {
     assert(bench.verify().value().is_verified());
 }
 
+void test_declaration_states_replay_detection() {
+    static_assert(!VerifierDeclaration{}.detects_replay);            // a verifier that says nothing does not detect it
+    Bench silent;
+    assert(silent.verify().value().is_verified());
+    assert(silent.verify().value().is_verified());                  // and the same assertion works again
+
+    Bench strict;
+    strict.verifier.declared.detects_replay = true;
+    const IIdentityVerifier& service = strict.verifier;
+    assert(service.declaration().detects_replay);
+    // Neither a rejection nor a failure uses the assertion up.
+    assert(!strict.verify(bad_proof).value().is_verified());
+    strict.verifier.outage = ErrorCode::TIMEOUT;
+    assert(!strict.verify());
+    strict.verifier.outage.reset();
+    assert(strict.verify().value().is_verified());
+    const auto again = strict.verify();
+    assert(again && !again.value().is_verified());
+    assert(again.value().rejection().outcome == VerificationOutcome::INVALID);
+    // The identifier is the issuer's: another assertion, or the same name at another issuer, is not a replay.
+    strict.assertion.assertion_id = "a-0002";
+    assert(strict.verify().value().is_verified());
+    strict.assertion.issuer = "https://other.example/robots";
+    assert(strict.verify().value().is_verified());
+}
+
 // An implementation that is careless with establish() still cannot make an incomplete principal.
 class CarelessVerifier final : public IIdentityVerifier {
 public:
@@ -191,6 +217,7 @@ int main() {
     test_each_rejection_is_distinguishable();
     test_an_operational_failure_is_an_error_and_never_a_success();
     test_declaration_states_skew_and_revocation();
+    test_declaration_states_replay_detection();
     test_establish_refuses_malformed_input();
     test_principals_compare_whole_and_stay_complete();
     test_messages_do_not_repeat_the_proof();

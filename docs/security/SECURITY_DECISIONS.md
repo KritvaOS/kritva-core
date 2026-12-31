@@ -47,3 +47,4 @@ Recorded for KF-CORE-R11 (design approved in kritva-program D-253; classificatio
 - **SD-R11-09** A verified identity is not an authorized one, and a permission identifier grants nothing. Core still infers no authorization (SD-R09-05); each consumer decides.
 - **SD-R11-10** The verifier is a service of its own. It is not reached through `IPlatformAdapter`, `PlatformContext` or the Runtime, and Core adds no thread, cache, retry or background work around it.
 - **SD-R11-11** The JSON form is a separate, versioned contract. A stable C++ API still implies no wire format (SD-R10-07). Passing the test vectors is no evidence of any authentication mechanism.
+- **SD-R11-12** Core does not detect replay. A verifier declares whether it refuses an assertion it has already verified, and a verifier that says nothing counts as one that does not. A consumer that must not act twice on one assertion checks the declaration first.
