@@ -47,7 +47,7 @@ The approved design does not fix these. The implementation chose them, and the r
 
 | Decision | Whose | State |
 |---|---|---|
-| Scope syntax: whether a permission can also name its target (Design Consult Q10) | Owner | OPEN. Nothing in the contract contains one. See `R11_SCOPE_CONFIRMATION.md`. |
+| Scope syntax: whether a permission can also name its target (Design Consult Q10) | Owner | DECIDED 2026-12-31: not in this version. Nothing in the contract contains one. See `R11_SCOPE_CONFIRMATION.md`. |
 | Stability class: whether the `security/` headers become `stable` at the freeze or stay `experimental` for this preview | Reviewer | OPEN. No consumer has used them yet; Motion is the first. |
 
 ## Review Questions

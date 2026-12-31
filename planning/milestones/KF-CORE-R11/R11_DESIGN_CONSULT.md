@@ -2,7 +2,7 @@
 
 ## Decision
 
-**APPROVED by the Owner on 2026-12-31 (kritva-program D-253).** The proposed decisions below are the approved ones; their text is unchanged. The Security Owner answers in D-253 are: Q2, the principal kinds are service, operator and device, and they are part of the contract; Q3, the proof travels beside the envelope and the binding hands it straight to the verifier; Q4, the outcome set is the one proposed, with NOT_YET_VALID and AUDIENCE_MISMATCH kept separate. Q10 (scope syntax) is still open, see `R11_SCOPE_CONFIRMATION.md`.
+**APPROVED by the Owner on 2026-12-31 (kritva-program D-253).** The proposed decisions below are the approved ones; their text is unchanged. The Security Owner answers in D-253 are: Q2, the principal kinds are service, operator and device, and they are part of the contract; Q3, the proof travels beside the envelope and the binding hands it straight to the verifier; Q4, the outcome set is the one proposed, with NOT_YET_VALID and AUDIENCE_MISMATCH kept separate. Q10 (scope syntax) was decided by the Owner later the same day: this version defines none, see `R11_SCOPE_CONFIRMATION.md`.
 
 Prepared in the design phase authorized by kritva-program D-232. Drafted by Claude after alignment with ChatGPT on 2026-12-13, both advisory only. The Owner's review is held under the interim roles of D-047 and is not independent.
 

@@ -13,7 +13,7 @@ DESIGN APPROVED, IMPLEMENTATION AUTHORIZED. kritva-program D-232 registered the 
 - `MILESTONE.md` — objective, scope, exclusions, gates and release target.
 - `R11_DESIGN_CONSULT.md` — the approved design record: architecture questions and decisions.
 - `R11_SECURITY_ARCHITECTURE.md` — security classification, trust boundaries and threats to assess.
-- `R11_SCOPE_CONFIRMATION.md` — confirmed scope, the open scope-syntax question and the implementation order.
+- `R11_SCOPE_CONFIRMATION.md` — confirmed scope, the scope-syntax decision and the implementation order.
 - `R11_ACCEPTANCE_CRITERIA.md` — approved acceptance criteria and the R11 exit conditions.
 - `REQUIREMENTS_PROPOSAL.md` — proposed requirement IDs.
 - `TASK_MANIFEST.md` — proposed task order and estimates.

@@ -21,11 +21,11 @@ What `R11_DESIGN_CONSULT.md` Q1 lists, and nothing else:
 
 Everything under "Explicit Exclusions" in `MILESTONE.md`. In particular: no authentication mechanism, credential, signature or key; no authorization decision; no JSON, cryptography, network or thread dependency in Core production code; no change to an existing public declaration, `ErrorCode`, `IPlatformAdapter` or `PlatformContext`; no consumer change.
 
-## Open: scope syntax (Design Consult Q10)
+## Decided: no scope syntax in this version (Design Consult Q10)
 
-Whether R11 also defines a scope syntax (a permission identifier with an optional target selector) is the Owner's decision and is **not** made here. It does not block the tasks before the API / Compatibility Review: no header, schema or test vector contains a scope syntax until the Owner decides. The decision is due before that review, which freezes the contract.
+R11 defines no scope syntax: a permission identifier names an operation and never its target, such as one joint. The Owner decided this on 2026-12-31 (11:52 UTC, "Yes to both", where the first of the two questions was "leave targets, such as one joint, out of permission names for now?"). No header, schema or test vector contains one, so nothing changes in what is already built.
 
-Input for the decision: Motion, the first consumer, evaluates permission on the operation and the target (Motion contract 16.3), and its command already carries the target as its own field (`target`, sections 4 and 5.1), so it does not need the target inside the permission. A scope syntax can be added later as a new type, which is a MINOR addition.
+Reason: Motion, the first consumer, evaluates permission on the operation and the target (Motion contract 16.3), and its command already carries the target as its own field (`target`, sections 4 and 5.1), so it does not need the target inside the permission. This is the case for which Design Consult Q10 defers the syntax. It can be added later as a new type, which is a MINOR addition, and that needs its own Owner decision.
 
 ## Version and Tag
 
@@ -50,6 +50,6 @@ Each pull request updates the requirement rows, the API inventory and page, the 
 
 ## What Stays With the Owner
 
-- The scope-syntax decision above.
+- Any later decision to add a scope syntax.
 - Every review verdict: the API / Compatibility Review, the Integration Freeze, the Security Architecture Review, the Security Owner review (kritva-program D-032) and the Release Gate. An implementation pull request prepares the record; it never records a verdict.
 - The preview version, the tag and the release.
