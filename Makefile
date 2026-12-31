@@ -356,10 +356,10 @@ acceptance: ## Acceptance gate (NOT_IMPLEMENTED: exits 3)
 # fetches or installs anything. Not mirrored: secret-scan (gitleaks).
 # PREFLIGHT_BASE is the branch the commits are compared with; run "git fetch origin" first.
 # PREFLIGHT_SKIP_BUILD=1 leaves out the build and test step (the pre-push hook does this for pushes that change no code).
-.PHONY: preflight preflight-commits readme-test commit-tests version-check progress-check status-tests status-facts-check status-schema-check contract-pin-check action-pins hooks-install preflight-hook-on preflight-hook-off
+.PHONY: preflight preflight-commits readme-test commit-tests version-check progress-check status-tests status-facts-check status-schema-check security-vectors-check contract-pin-check action-pins hooks-install preflight-hook-on preflight-hook-off
 
 PREFLIGHT_BASE ?= origin/main
-PREFLIGHT_STEPS := check check-readme readme-test commit-tests preflight-commits action-pins version-check contract-pin-check progress-check status-tests status-facts-check status-schema-check test
+PREFLIGHT_STEPS := check check-readme readme-test commit-tests preflight-commits action-pins version-check contract-pin-check progress-check status-tests status-facts-check status-schema-check security-vectors-check test
 
 preflight: ## Run the CI checks locally and report every failure (PREFLIGHT_BASE=origin/main)
 	@fail=""; \
@@ -410,6 +410,9 @@ status-schema-check: ## Check the vendored schema hash and validate status/statu
 	@cd status && sha256sum -c status.schema.json.sha256
 	@$(PYTHON) -c 'import jsonschema' 2>/dev/null || { echo "[status-schema-check] jsonschema is not installed (CI uses 4.26.0). In a virtualenv: python3 -m pip install jsonschema==4.26.0"; exit 1; }
 	@$(PYTHON) -c "import json, jsonschema; s = json.load(open('status/status.schema.json')); r = json.load(open('status/status.json')); jsonschema.Draft202012Validator(s).validate(r); assert r['schema_version'] == '2.0', 'unsupported schema_version'; print('status.json valid; tasks:', len(r['tasks']))"
+
+security-vectors-check: ## Check the identity-assertion JSON Schema and its test vectors (same as the status-report workflow; needs jsonschema 4.26.0)
+	@$(PYTHON) scripts/audit/check_security_vectors.py
 
 contract-pin-check: ## Check the contract against its pin (same as the contract-pin-check workflow; needs full git history)
 	@$(PYTHON) scripts/contract/check_contract_pin.py --verify-git

@@ -79,13 +79,15 @@ if (const auto ok = claim.validate(); !ok) { /* malformed: do not go on */ }
 
 `CORE-SECIF-002`.
 
+The JSON form of these claims is `docs/security/IDENTITY_ASSERTION_SPECIFICATION.md` (`CORE-SECIF-007`).
+
 ## 13. Related headers
 
 `security/identity_assertion.hpp`, `types/timestamp.hpp`, `types/version.hpp`, `error/result.hpp`.
 
 ## 14. Related tests
 
-`tests/unit/identity_assertion_test.cpp`.
+`tests/unit/identity_assertion_test.cpp`, `tests/contract/identity_vectors_test.cpp`.
 
 ## 15. Explicit exclusions
 

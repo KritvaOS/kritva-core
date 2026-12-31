@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **R11 specification, JSON Schema and test vectors (KF-CORE-R11-002, KF-CORE-R11-003).** For consumers that do not use
+  the C++ headers, `docs/security/IDENTITY_ASSERTION_SPECIFICATION.md` defines the JSON form of the identity assertion,
+  the outcomes and the verification rules (format 0.1.0), with a Draft 2020-12 schema and 81 positive and negative
+  vectors (CORE-SECIF-007). A valid document is not trusted and is not a credential. A new contract test runs every
+  vector against the C++ types with a test-only JSON reader, and `scripts/audit/check_security_vectors.py` checks the
+  vectors against the schema in `make preflight` and the `status-report` workflow. Core production code gains no JSON
+  dependency; no header changes.
 - **R11 verified identity and verifier interface (KF-CORE-R11-001, part 2).** Three new `experimental` headers under
   `include/kritva/core/security/`. `principal.hpp` defines `security::Principal`, an identity only a verifier can
   create (CORE-SECIF-001). `verification.hpp` defines the seven typed rejections, `VerificationResult`,
