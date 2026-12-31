@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **R11 records follow the preview versioning (KCI-X-04).** The KF-CORE-R11 planning records named the release
+  `1.1.0` and `kritva-core-r1.1`, which section 2A of `docs/compatibility/VERSIONING_POLICY.md` (Owner decision of
+  2026-12-24) rules out while Core is in its preview line. `MILESTONE.md`, `R11_DESIGN_CONSULT.md` (Q14) and
+  `TASK_MANIFEST.md` now say R11 is released as the next Core preview, with the version set by the Owner in `VERSION`
+  and the tag `v` + that version, and its additions classified MINOR under section 3. The milestone's release label
+  `R1.1` becomes `R11` in those records, `README.md` and `REQUIREMENTS_PROPOSAL.md`. Wording only: the records stay
+  PROPOSED, and no criterion, proposed decision or code changes.
+
 - **VERSION corrected to 0.1.0 and checked against release tags (KCI-CORE-04).** `VERSION` and the CMake project
   version said 1.0.0 while the preview tag `v0.1.0` (D-212, "not a stable release") marks the current line. By Owner
   decision of 2026-12-22 both are now 0.1.0; the README version statement, its `find_package(kritva_core 0.1 ...)`

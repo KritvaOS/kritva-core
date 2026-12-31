@@ -21,7 +21,7 @@ Later packages (`R11_SCOPE_CONFIRMATION.md`, `R11_API_COMPATIBILITY_REVIEW.md`, 
 
 ## Architectural Position
 
-R1.1 adds a technology-neutral, interface-only security contract to Core. Core defines the shared vocabulary and a verifier interface; platform adapters supply the mechanism; each consuming capability keeps its own authorization decisions. It is the separate architecture decision that `docs/security/SECURITY_DECISIONS.md` SD-R09-07 and SD-R10-05 require for anything security-related, scoped to an interface, and it introduces no security mechanism.
+R11 adds a technology-neutral, interface-only security contract to Core. Core defines the shared vocabulary and a verifier interface; platform adapters supply the mechanism; each consuming capability keeps its own authorization decisions. It is the separate architecture decision that `docs/security/SECURITY_DECISIONS.md` SD-R09-07 and SD-R10-05 require for anything security-related, scoped to an interface, and it introduces no security mechanism.
 
 ## Sources
 
