@@ -328,6 +328,8 @@ int main() {
     if (!claim.validate()) return 94;
     claim.expires_at = claim.issued_at;
     if (claim.validate()) return 95;
+    static_assert(!std::is_default_constructible_v<security::Principal>);                       // only a verifier makes one
+    static_assert(std::is_abstract_v<security::IIdentityVerifier>);                            // Core ships no implementation
     if (!security::PermissionId::parse("motion.command.submit") || security::PermissionId::parse("motion command")) return 96;
     return 0;
 }

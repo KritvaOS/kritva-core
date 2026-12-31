@@ -76,7 +76,10 @@ Domain is the first path component under `include/kritva/core/` (`core` for the 
 | `runtime/runtime.hpp` | runtime | stable | - | - | - | Y | `runtime/RUNTIME.md` | maintained |
 | `runtime/runtime_manager.hpp` | runtime | stable | Y | Y | - | - | `runtime/RUNTIME.md` | maintained |
 | `security/identity_assertion.hpp` | security | experimental | Y | - | - | - | `security/IDENTITY_ASSERTION.md` | maintained |
+| `security/identity_verifier.hpp` | security | experimental | Y | Y | - | Y | `security/IDENTITY_VERIFIER.md` | maintained |
 | `security/permission_id.hpp` | security | experimental | Y | Y | - | - | `security/PERMISSION_ID.md` | maintained |
+| `security/principal.hpp` | security | experimental | Y | - | Y | - | `security/IDENTITY_VERIFIER.md` | maintained |
+| `security/verification.hpp` | security | experimental | Y | - | Y | - | `security/IDENTITY_VERIFIER.md` | maintained |
 | `statistics/counter.hpp` | statistics | stable | - | Y | - | - | none | none |
 | `statistics/gauge.hpp` | statistics | stable | Y | Y | - | - | none | none |
 | `statistics/statistics.hpp` | statistics | stable | Y | Y | - | - | none | none |
@@ -91,7 +94,7 @@ Domain is the first path component under `include/kritva/core/` (`core` for the 
 | `types/timestamp.hpp` | types | stable | - | Y | Y | - | none | none |
 | `types/version.hpp` | types | stable | - | - | - | - | none | none |
 
-**Total public headers: 51**
+**Total public headers: 54**
 
 ## Documentation decisions
 

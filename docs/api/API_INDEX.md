@@ -20,4 +20,5 @@ Every API document is listed here exactly once. **Status** is `maintained` (a co
 | Runtime | `runtime/RUNTIME.md` | maintained |
 | Runtime | `runtime/DEPENDENCY_GRAPH.md` | maintained |
 | Security | `security/IDENTITY_ASSERTION.md` | maintained |
+| Security | `security/IDENTITY_VERIFIER.md` | maintained |
 | Security | `security/PERMISSION_ID.md` | maintained |

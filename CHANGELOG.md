@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **R11 verified identity and verifier interface (KF-CORE-R11-001, part 2).** Three new `experimental` headers under
+  `include/kritva/core/security/`. `principal.hpp` defines `security::Principal`, an identity only a verifier can
+  create (CORE-SECIF-001). `verification.hpp` defines the seven typed rejections, `VerificationResult`,
+  `VerificationContext` and `evaluate_claims()`, the shared expiry, start-time and audience rules (CORE-SECIF-004,
+  CORE-SECIF-005). `identity_verifier.hpp` defines `IIdentityVerifier`, the platform service the integrator implements
+  (CORE-SECIF-003); Core ships no implementation. A verifier that cannot decide returns an `Error`, never a success. A
+  verified identity is not an authorized one. `ErrorCode`, `IPlatformAdapter` and `PlatformContext` are unchanged and no
+  dependency is added. Compatible MINOR addition.
 - **R11 identity claim and permission name (KF-CORE-R11-001, part 1).** Two new public headers under
   `include/kritva/core/security/`, both `experimental`: `identity_assertion.hpp` defines `security::IdentityAssertion`,
   the claims a caller presents about who it is, with a structural `validate()` (CORE-SECIF-002), and `permission_id.hpp`

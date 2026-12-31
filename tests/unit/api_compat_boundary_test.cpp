@@ -65,6 +65,8 @@ KRITVA_COMPAT_ENUM_TYPE(platform::PlatformService, std::uint8_t);
 KRITVA_COMPAT_ENUM_TYPE(platform::Requirement, std::uint8_t);
 KRITVA_COMPAT_ENUM_TYPE(time::TimerMode, std::uint8_t);
 KRITVA_COMPAT_ENUM_TYPE(ClockDomain, std::uint8_t);
+KRITVA_COMPAT_ENUM_TYPE(security::PrincipalKind, std::uint8_t);
+KRITVA_COMPAT_ENUM_TYPE(security::VerificationOutcome, std::uint8_t);
 
 int severity(ErrorSeverity e) {
     switch (e) { case ErrorSeverity::INFO: return 0; case ErrorSeverity::WARNING: return 1; case ErrorSeverity::ERROR: return 2; case ErrorSeverity::CRITICAL: return 3; }
@@ -126,6 +128,18 @@ int clock_domain(ClockDomain e) {
     switch (e) { case ClockDomain::MONOTONIC: return 0; case ClockDomain::REALTIME: return 1; }
     return -1;
 }
+int principal_kind(security::PrincipalKind e) {
+    switch (e) { case security::PrincipalKind::SERVICE: return 1; case security::PrincipalKind::OPERATOR: return 2; case security::PrincipalKind::DEVICE: return 3; }
+    return -1;
+}
+int verification_outcome(security::VerificationOutcome e) {
+    using O = security::VerificationOutcome;
+    switch (e) {
+        case O::MALFORMED: return 1; case O::UNAUTHENTICATED: return 2; case O::EXPIRED: return 3; case O::NOT_YET_VALID: return 4;
+        case O::AUDIENCE_MISMATCH: return 5; case O::INVALID: return 6; case O::REVOKED: return 7;
+    }
+    return -1;
+}
 
 void test_enumeration_values() {
     // The numeric value of each enumerator is the contract (stored, compared and switched on by clients).
@@ -155,6 +169,9 @@ void test_enumeration_values() {
     CHECK(timer_mode(time::TimerMode::ONE_SHOT) == 0 && timer_mode(time::TimerMode::PERIODIC) == 1);
     CHECK(v(ClockDomain::MONOTONIC) == 0 && v(ClockDomain::REALTIME) == 1);
     CHECK(clock_domain(ClockDomain::MONOTONIC) == 0 && clock_domain(ClockDomain::REALTIME) == 1);
+    for (const auto e : {security::PrincipalKind::SERVICE, security::PrincipalKind::OPERATOR, security::PrincipalKind::DEVICE}) CHECK(principal_kind(e) == v(e));
+    using O = security::VerificationOutcome;
+    for (const auto e : {O::MALFORMED, O::UNAUTHENTICATED, O::EXPIRED, O::NOT_YET_VALID, O::AUDIENCE_MISMATCH, O::INVALID, O::REVOKED}) CHECK(verification_outcome(e) == v(e));
 }
 
 // --- 2. Type properties of the stable value types (the properties COMPATIBILITY_POLICY.md names as contract) ---
@@ -199,6 +216,13 @@ namespace type_properties {
     KRITVA_COMPAT_TRAITS(platform::PlatformRequirements, 1, 1, 1, 1, 0, 0);
     KRITVA_COMPAT_TRAITS(security::PermissionId, 0, 1, 1, 1, 0, 0);
     KRITVA_COMPAT_TRAITS(security::IdentityAssertion, 1, 1, 1, 1, 0, 1);
+    KRITVA_COMPAT_TRAITS(security::Principal, 0, 1, 1, 1, 0, 0);
+    KRITVA_COMPAT_TRAITS(security::VerificationRejection, 1, 1, 1, 1, 0, 1);
+    KRITVA_COMPAT_TRAITS(security::VerificationResult, 0, 1, 1, 1, 0, 0);
+    KRITVA_COMPAT_TRAITS(security::VerificationContext, 0, 1, 0, 0, 0, 1);
+    KRITVA_COMPAT_TRAITS(security::ClaimsEvaluation, 1, 1, 1, 1, 0, 1);
+    KRITVA_COMPAT_TRAITS(security::RevocationDeclaration, 1, 1, 1, 1, 0, 1);
+    KRITVA_COMPAT_TRAITS(security::VerifierDeclaration, 1, 1, 1, 1, 0, 1);
     KRITVA_COMPAT_TRAITS(platform::ServiceRequirement, 1, 1, 1, 1, 1, 1);
     KRITVA_COMPAT_TRAITS(platform::CapabilityRequirement, 1, 1, 1, 1, 1, 1);
     KRITVA_COMPAT_TRAITS(platform::PlatformInfo, 1, 1, 1, 1, 0, 1);
@@ -265,6 +289,12 @@ struct FixtureSink final : runtime::IEventSink {
 struct FixtureStatistics final : runtime::IComponentStatistics {
     Statistics statistics() const override { return {}; }
 };
+struct FixtureVerifier final : security::IIdentityVerifier {
+    Result<security::VerificationResult> verify(const security::IdentityAssertion&, std::span<const std::byte>, const security::VerificationContext&) override {
+        return Result<security::VerificationResult>::success(security::VerificationResult::rejected({security::VerificationOutcome::INVALID, "fixture"}, Timestamp{}));
+    }
+    security::VerifierDeclaration declaration() const override { return {}; }
+};
 
 // Every interface is abstract with a virtual destructor, and each fixture above is a complete (non-abstract) implementation.
 #define KRITVA_COMPAT_INTERFACE(I, F)                                                                              \
@@ -280,6 +310,7 @@ KRITVA_COMPAT_INTERFACE(time::ITimer, FixtureTimer);
 KRITVA_COMPAT_INTERFACE(platform::IPlatformAdapter, FixtureAdapter);
 KRITVA_COMPAT_INTERFACE(runtime::IEventSink, FixtureSink);
 KRITVA_COMPAT_INTERFACE(runtime::IComponentStatistics, FixtureStatistics);
+KRITVA_COMPAT_INTERFACE(security::IIdentityVerifier, FixtureVerifier);
 
 // The Runtime implementation is final and a Runtime; the registry and manager are neither copyable nor movable.
 static_assert(std::is_final_v<runtime::RuntimeManager> && std::is_base_of_v<runtime::Runtime, runtime::RuntimeManager>);
