@@ -40,7 +40,7 @@ The approved design does not fix these. The implementation chose them, and the r
 3. Unknown JSON members are rejected, as in the Motion, Skill and Mind contracts.
 4. JSON times are RFC 3339 in UTC ending in `Z`, for the years 1970 to 2261.
 5. A missing audience that is not acceptable is `AUDIENCE_MISMATCH` when the consumer names an expected audience and `INVALID` when it names none.
-6. `declaration()` is a virtual member that states the clock skew and the revocation source, because Q5 and Q6 ask a verifier to report them. Adding a pure virtual member later would be incompatible.
+6. `declaration()` is a virtual member that states the clock skew and the revocation source, because Q5 and Q6 ask a verifier to report them, and whether the verifier detects replay (`detects_replay`), which the Owner asked for on 2026-12-31. A verifier that says nothing about replay counts as not detecting it. Adding a pure virtual member later would be incompatible.
 7. The shared time and audience rules are a Core function, `evaluate_claims()`, and not only text.
 8. An assertion that carries audiences is refused with `INVALID` when the consumer names no expected audience, unless the context sets `allow_any_audience`. Q7 does not say what happens in that case; the first implementation accepted the assertion. The Owner chose the refusal on 2026-12-31.
 

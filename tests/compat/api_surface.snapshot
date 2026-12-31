@@ -323,6 +323,7 @@ kritva::core::security::RevocationDeclaration :: Duration freshness_bound
 kritva::core::security :: struct VerifierDeclaration
 kritva::core::security::VerifierDeclaration :: Duration allowed_clock_skew {}
 kritva::core::security::VerifierDeclaration :: std::optional<RevocationDeclaration> revocation {}
+kritva::core::security::VerifierDeclaration :: bool detects_replay {false}
 kritva::core::security :: class IIdentityVerifier
 kritva::core::security::IIdentityVerifier :: virtual ~IIdentityVerifier() = default
 kritva::core::security::IIdentityVerifier :: [[nodiscard]] virtual Result<VerificationResult> verify(const IdentityAssertion& assertion, std::span<const std::byte> proof, const VerificationContext& context) = 0
