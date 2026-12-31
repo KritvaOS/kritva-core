@@ -12,7 +12,7 @@ The following IDs are proposed. They become authoritative only when the correspo
 | CORE-SECIF-006 | Define a permission-identifier type with syntax validation only. | R11-001 |
 | CORE-SECIF-007 | Publish a language-neutral, versioned representation with a normative JSON Schema and test vectors. | R11-002, R11-003 |
 | CORE-SECIF-008 | Keep the contract additive: no change to existing public declarations or `IPlatformAdapter`. | R11-004 |
-| CORE-SEC-002 | Assess the security impact of the R1.1 trust-boundary contract without introducing a security mechanism. | R11-005 |
+| CORE-SEC-002 | Assess the security impact of the R11 trust-boundary contract without introducing a security mechanism. | R11-005 |
 
 ## Traceability Rule
 

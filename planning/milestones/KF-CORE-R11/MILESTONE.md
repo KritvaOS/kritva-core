@@ -17,7 +17,7 @@ Recorded from the Owner instruction of 2026-12-22 (17:20 UTC), audit finding KCI
 
 Give Kritva capabilities one shared, approved way to name *who* is making a request and to ask a platform-supplied verifier whether an identity assertion holds, without putting any security mechanism into Core.
 
-Motion contract section 16.2 requires every submission to carry an identity assertion "in the format of the approved Kritva Core security contract". Skill contract sections 5.1 and 6.1 and Mind's cancellation authority depend on the same boundary. No such contract exists, so all three stay PROVISIONAL. R1.1 defines it.
+Motion contract section 16.2 requires every submission to carry an identity assertion "in the format of the approved Kritva Core security contract". Skill contract sections 5.1 and 6.1 and Mind's cancellation authority depend on the same boundary. No such contract exists, so all three stay PROVISIONAL. R11 defines it.
 
 ## Core Architecture Principle
 
@@ -25,7 +25,7 @@ Motion contract section 16.2 requires every submission to carry an identity asse
 
 ## Baseline
 
-R1.0 (`kritva-core-r1.0`, 1.0.0) is the baseline. Its compatibility, versioning, deprecation and API-evolution policies (`docs/compatibility/`) apply to everything R1.1 adds. R1.1 is planned as an additive MINOR release, 1.1.0; the tag convention is confirmed by the Owner at Scope Confirmation.
+R1.0 (`kritva-core-r1.0`, 1.0.0) is the baseline. Its compatibility, versioning, deprecation and API-evolution policies (`docs/compatibility/`) apply to everything R11 adds. Under the amendment of 2026-12-24 (`docs/compatibility/VERSIONING_POLICY.md` section 2A), Core is in its preview line at `0.1.0` and its first governed release is `2.0.0`, so R11 is released as a preview, not as 1.1.0: the Owner sets the next preview version in `VERSION` and the CMake project version before tagging, the tag is `v` + that version, and the additions are classified MINOR under section 3 of that policy. The R1.0 release record itself is unchanged.
 
 ## In Scope (proposed)
 
@@ -49,7 +49,7 @@ R1.0 (`kritva-core-r1.0`, 1.0.0) is the baseline. Its compatibility, versioning,
 - Any Core-owned thread, network client, cache, revocation service or background work.
 - Any change to existing public interfaces, including `IPlatformAdapter` and `PlatformContext` (Design Consult Q12).
 - Any claim that a verified principal is authorized, or that an assertion valid against the schema is trustworthy.
-- SDK, Motion, Skill, Mind or Control Plane API changes. Consumers change only after the R1.1 release is approved, tagged and pinned.
+- SDK, Motion, Skill, Mind or Control Plane API changes. Consumers change only after the R11 release is approved, tagged and pinned.
 
 ## Quality Gates (proposed)
 
@@ -67,4 +67,4 @@ R1.0 (`kritva-core-r1.0`, 1.0.0) is the baseline. Its compatibility, versioning,
 
 ## Release Target
 
-Version `1.1.0`; tag name confirmed at Scope Confirmation (the R1.0 pattern would give `kritva-core-r1.1`), subject to the Release Gate.
+The next Core preview version, set by the Owner in `VERSION` before tagging, with the tag `v` + that version (`docs/compatibility/VERSIONING_POLICY.md` section 2A), subject to the Release Gate. Not `1.1.0` or `kritva-core-r1.1`, which section 2A rules out.

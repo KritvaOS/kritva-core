@@ -8,19 +8,19 @@ Each question below has a **Proposed decision**. Questions marked **Security Own
 
 ## Core Decision
 
-R1.1 adds an **interface-only platform security contract**: shared types, a verifier interface and a language-neutral representation. It adds no mechanism. Verification is done by a platform adapter; authorization is done by each consumer.
+R11 adds an **interface-only platform security contract**: shared types, a verifier interface and a language-neutral representation. It adds no mechanism. Verification is done by a platform adapter; authorization is done by each consumer.
 
 ## Baseline Findings
 
 - Core has no authentication or authorization boundary, and its security documents say so: `ComponentId` is a logical identity, not proof of authenticated origin; capability claims are never credentials; Core infers no authorization (SD-R09-02, 03, 05; `SECURITY_ARCHITECTURE.md`).
-- SD-R09-07 and SD-R10-05 require a separate architecture decision for any security mechanism. R1.1 is that decision for an interface; the clauses stay in force for mechanisms.
+- SD-R09-07 and SD-R10-05 require a separate architecture decision for any security mechanism. R11 is that decision for an interface; the clauses stay in force for mechanisms.
 - SD-R10-07: a stable C++ API is not a wire, IPC or serialization contract. The consumers that need this contract (Motion, Skill, Mind, the Control Plane API) are JSON-Schema contracts, so C++ headers alone cannot give them a format to pin.
 - Platform services follow one pattern: an interface the integrator implements, a non-owning reference held by Core, adapter-defined threading, failures through `Result`/`Error`, no Core-owned thread (`include/kritva/core/platform/`, CORE-PLAT-007 for `IWatchdog`).
 - `ErrorCode` is a closed enum whose values are compatibility-sensitive under the R1.0 policy.
 
 ## Architecture Questions and Decisions
 
-### Q1 — What does R1.1 add?
+### Q1 — What does R11 add?
 
 **Proposed decision:** A principal type, an identity-assertion envelope, a verifier interface with typed outcomes, a permission-identifier type, an optional scope syntax, and their language-neutral representation with test vectors. Nothing else.
 
@@ -79,7 +79,7 @@ The envelope is **not a credential**. It carries no secret and no proof format d
 
 ### Q12 — How do consumers reach the verifier?
 
-**Proposed decision:** The verifier is a standalone platform-service interface. The integrator owns the implementation and passes a non-owning reference to the components that need it. R1.1 does **not** add a virtual function to `IPlatformAdapter` or an accessor to `PlatformContext`, because both are compatibility-sensitive under the R1.0 virtual-interface rules. Exposing the verifier through the adapter is a later decision with its own compatibility review.
+**Proposed decision:** The verifier is a standalone platform-service interface. The integrator owns the implementation and passes a non-owning reference to the components that need it. R11 does **not** add a virtual function to `IPlatformAdapter` or an accessor to `PlatformContext`, because both are compatibility-sensitive under the R1.0 virtual-interface rules. Exposing the verifier through the adapter is a later decision with its own compatibility review.
 
 ### Q13 — What threading and lifetime rules apply?
 
@@ -87,7 +87,7 @@ The envelope is **not a credential**. It carries no secret and no proof format d
 
 ### Q14 — What is the compatibility impact?
 
-**Proposed decision:** Additive only: new headers under `include/kritva/core/security/`, new types, no change to any existing declaration, enum value or behaviour. Classified as a MINOR release (1.1.0) under `docs/compatibility/VERSIONING_POLICY.md`. The API inventory, API-surface snapshot and API documentation index are updated through the evolution review.
+**Proposed decision:** Additive only: new headers under `include/kritva/core/security/`, new types, no change to any existing declaration, enum value or behaviour. Classified as a MINOR change under section 3 of `docs/compatibility/VERSIONING_POLICY.md`, released in the next Core preview under its section 2A (not as 1.1.0). The API inventory, API-surface snapshot and API documentation index are updated through the evolution review.
 
 ### Q15 — How is security impact recorded?
 
