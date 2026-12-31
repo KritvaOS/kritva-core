@@ -45,7 +45,7 @@ No security implementation is implied by this document.
 | A partial principal beside a rejection | A result holds one or the other, never both; tested (`SD-R11-05`). |
 | Expiry judged on the wrong clock, or skew silently widened | A clock that is not `REALTIME` is an error; one clock reading per check; skew comes from the verifier and is declared; boundary and overflow tests (`SD-R11-06`). Core cannot detect a wall clock that is wrong. |
 | Revocation assumed instant or universal | The verifier declares its source and freshness, or that it has none (`SD-R11-08`). |
-| Audience omitted where the consumer needs it | A missing audience is refused by default. A consumer that names no expected audience gets no comparison; the header, the page and the specification say so (`SD-R11-07`). |
+| Audience omitted where the consumer needs it | A missing audience is refused by default. So is an assertion that names audiences when the consumer forgets to name its own; accepting any audience takes an explicit setting (`SD-R11-07`). Tested. |
 | The assertion used as a bearer credential | It has no field for a proof, unknown members are rejected, and holding one gives no access (`SD-R11-02`, `SD-R11-03`). |
 | The proof leaking through logs or errors | Messages never contain input values; Core never handles the proof (`SD-R11-03`). The verifier implementation and the binding must keep to the same rule. |
 | Replay of a valid assertion | Not prevented by Core. `assertion_id` and a short validity allow a verifier to detect it, which reports `INVALID`. |

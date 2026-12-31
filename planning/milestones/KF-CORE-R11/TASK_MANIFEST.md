@@ -26,6 +26,6 @@ What was built, for the reviews. A row is evidence offered, not acceptance: a ta
 |---|---|---|---|
 | KF-CORE-R11-001 | `7ebd724` (#55), `e9b1ef7` (#56) | Five headers under `include/kritva/core/security/`; `permission_id_test`, `identity_assertion_test`, `verification_test`, `identity_verifier_test`; surface snapshot with additions only | **SECURITY IMPACT: ARCHITECTURE REVIEW REQUIRED** |
 | KF-CORE-R11-002 | `8ec129b` (#57) | `docs/security/IDENTITY_ASSERTION_SPECIFICATION.md`, `docs/security/schema/identity-assertion.schema.json` | **SECURITY IMPACT: ARCHITECTURE REVIEW REQUIRED** |
-| KF-CORE-R11-003 | `8ec129b` (#57) | 81 vectors; `identity_vectors_test`; `scripts/audit/check_security_vectors.py` | **SECURITY IMPACT: NONE** |
+| KF-CORE-R11-003 | `8ec129b` (#57) | 81 vectors, 84 after the audience correction; `identity_vectors_test`; `scripts/audit/check_security_vectors.py` | **SECURITY IMPACT: NONE** |
 | KF-CORE-R11-004 | in each pull request above, and the one that adds this table | Three maintained pages, API inventory, surface snapshot, requirement rows, `R11_API_COMPATIBILITY_REVIEW.md` (awaiting review) | **SECURITY IMPACT: DOCUMENTATION ONLY** |
 | KF-CORE-R11-005 | the pull request that adds this table | SD-R11-01 to SD-R11-11, trust boundary, threat model, audit extension, `R11_SECURITY_REVIEW.md` (awaiting review) | **SECURITY IMPACT: DOCUMENTATION ONLY** |

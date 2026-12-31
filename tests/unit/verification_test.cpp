@@ -49,9 +49,9 @@ static_assert(!std::is_convertible_v<VerificationOutcome, ErrorCode>);
 namespace {
 
 std::optional<VerificationOutcome> outcome_at(Timestamp now, const IdentityAssertion& assertion, std::optional<std::string> expected = "motion",
-                                              bool allow_missing = false, Duration skew = Duration{}) {
+                                              bool allow_missing = false, Duration skew = Duration{}, bool allow_any = false) {
     const ManualClock clock{now};
-    const VerificationContext context{clock, std::move(expected), allow_missing};
+    const VerificationContext context{clock, std::move(expected), allow_missing, allow_any};
     const auto claims = evaluate_claims(assertion, context, skew);
     assert(claims);
     assert(claims.value().evaluated_at == now);
@@ -114,8 +114,14 @@ void test_audience() {
     assert(outcome_at(now, a, "Motion") == VerificationOutcome::AUDIENCE_MISMATCH);   // whole string, case-sensitive
     assert(outcome_at(now, a, "moti") == VerificationOutcome::AUDIENCE_MISMATCH);
     assert(outcome_at(now, a, "mind", true) == VerificationOutcome::AUDIENCE_MISMATCH);   // allowing none does not allow a wrong one
-    assert(outcome_at(now, a, std::nullopt) == accepted);                            // no expected audience: not compared
+    assert(outcome_at(now, a, std::nullopt) == VerificationOutcome::INVALID);        // the consumer did not say who it is
+    assert(outcome_at(now, a, std::nullopt, true) == VerificationOutcome::INVALID);  // allowing none does not allow any
+    assert(outcome_at(now, a, std::nullopt, false, Duration{}, true) == accepted);   // the consumer says that any will do
+    assert(outcome_at(now, a, "mind", false, Duration{}, true) == VerificationOutcome::AUDIENCE_MISMATCH);   // a named one is still compared
+    assert(outcome_at(now, a, "motion", false, Duration{}, true) == accepted);
     a.audience.clear();
+    assert(outcome_at(now, a, std::nullopt, false, Duration{}, true) == VerificationOutcome::INVALID);       // allowing any does not allow none
+    assert(outcome_at(now, a, "motion", false, Duration{}, true) == VerificationOutcome::AUDIENCE_MISMATCH);
     assert(outcome_at(now, a, "motion") == VerificationOutcome::AUDIENCE_MISMATCH);
     assert(outcome_at(now, a, std::nullopt) == VerificationOutcome::INVALID);
     assert(outcome_at(now, a, "motion", true) == accepted);

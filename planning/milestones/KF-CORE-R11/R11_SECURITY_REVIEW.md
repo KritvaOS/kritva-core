@@ -37,7 +37,7 @@ Rationale: R11 adds a public trust-boundary contract. It adds no mechanism, but 
 | A partial principal returned alongside a rejection | SD-R11-05 | `VerificationResult` holds one or the other; `tests/unit/verification_test.cpp` |
 | Expiry on the wrong clock, or skew silently widened | SD-R11-06 | Clock-domain, boundary and overflow tests in `verification_test.cpp`; ten time vectors |
 | Revocation assumed instant or universal | SD-R11-08 | `VerifierDeclaration::revocation`; specification section 3 |
-| Audience omitted where the consumer needs it | SD-R11-07 | Refused by default; audience tests and vectors |
+| Audience omitted where the consumer needs it | SD-R11-07 | A missing audience, and a consumer that does not name its own, are both refused by default; audience tests and vectors |
 | The envelope used as a bearer credential | SD-R11-02, SD-R11-03 | No proof field; unknown members rejected (vector `unknown-member-proof`) |
 | A permission identifier treated as a grant | SD-R11-09 | `tests/unit/permission_id_test.cpp` |
 | The verifier reached through a changed `IPlatformAdapter` | SD-R11-10 | Surface snapshot: additions only |
@@ -46,11 +46,27 @@ Rationale: R11 adds a public trust-boundary contract. It adds no mechanism, but 
 ## Questions for the Reviewer
 
 - [ ] Do the decisions cover every threat above, and is any threat missing?
-- [ ] Is it acceptable that a consumer which names no expected audience gets no audience comparison (SD-R11-07)? The approved design (Q7) says so. The risk is that a consumer forgets to name one.
+- [ ] Is the audience rule right (SD-R11-07)? A consumer that names no expected audience refuses an assertion that carries audiences, unless it sets `allow_any_audience`.
 - [ ] Is it acceptable that replay is left to the verifier and is reported as `INVALID`?
 - [ ] Is it acceptable that `Principal` guards against mistakes only, not against hostile code in the same process (SD-R11-04)?
-- [ ] Are the names limited well enough? Issuer, subject and audience are visible ASCII, up to 255 characters, so that they are safe to log and compare.
+- [ ] Are the names limited well enough? Issuer, subject and audience are visible ASCII, up to 255 characters. That excludes spaces and line breaks, not quotes or angle brackets.
 - [ ] Is any mechanism, credential or authorization decision introduced?
+
+## Choices Made Before the Review
+
+The Owner made these on 2026-12-31 (12:47 UTC, "Agree with all four"). They are choices, not a review result.
+
+- **Reviewer:** the Owner does the Security Architecture Review, in the interim role of kritva-program D-047. It is recorded as not independent.
+- **Audience:** a consumer that does not name its own audience refuses an assertion that carries audiences (SD-R11-07), fixed before the freeze.
+- **Known limits accepted for this preview:**
+
+| Limit | Where it is stated | Who deals with it |
+|---|---|---|
+| A captured assertion and its proof can be used again until they expire. A verifier does not have to say whether it detects that. | `docs/security/THREAT_MODEL.md`, "R11 notes" | The verifier. **Motion settles it before it relies on this contract.** |
+| A `Principal` carries no expiry, so a consumer that keeps one can use it too long. | `security/principal.hpp` | The consumer. **Motion settles it before it relies on this contract.** |
+| Core cannot tell whether a verifier really checked the proof, the times or revocation. | `security/identity_verifier.hpp`; `docs/security/TRUST_BOUNDARIES.md` | The integrator who chooses the verifier |
+| Asking a rejected result for its principal ends the process. On a robot this stops that software at once. | `VerificationResult` in `security/verification.hpp` | The consumer, by checking `is_verified()` first |
+| Names can contain quotes and angle brackets. | `security/identity_assertion.hpp` | Whoever writes them to a log or a page, by escaping them |
 
 ## Explicit Non-Authorization
 

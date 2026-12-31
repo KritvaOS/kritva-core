@@ -362,6 +362,7 @@ kritva::core::security :: struct VerificationContext
 kritva::core::security::VerificationContext :: const time::IClock& clock
 kritva::core::security::VerificationContext :: std::optional<std::string> expected_audience {}
 kritva::core::security::VerificationContext :: bool allow_missing_audience {false}
+kritva::core::security::VerificationContext :: bool allow_any_audience {false}
 kritva::core::security :: struct ClaimsEvaluation
 kritva::core::security::ClaimsEvaluation :: Timestamp evaluated_at {}
 kritva::core::security::ClaimsEvaluation :: std::optional<VerificationRejection> rejection {}

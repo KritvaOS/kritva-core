@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **R11 audience rule: a consumer that does not name itself is refused (KF-CORE-R11-001).** `evaluate_claims()` used to
+  accept an assertion meant for another consumer when the context set no `expected_audience`. It now rejects an
+  assertion that carries audiences with `INVALID` in that case (CORE-SECIF-005, SD-R11-07). The new
+  `VerificationContext::allow_any_audience`, false by default, accepts any audience explicitly; it has no effect when
+  an expected audience is set. The specification and the test vectors (now 84) follow. The headers are `experimental`
+  and unreleased. The R11 review records list the Owner's choices and the accepted limits; they still hold no verdict.
 - **R11 security decisions and review records (KF-CORE-R11-004, KF-CORE-R11-005).** `docs/security/` gains the decisions
   SD-R11-01 to SD-R11-11, the identity verifier boundary, the R11 threat notes and the R11 classification
   (CORE-SEC-002), and `check_security_docs.py` audits them, with seven new self-test defects.

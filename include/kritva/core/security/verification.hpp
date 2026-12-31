@@ -118,12 +118,18 @@ private:
 //   clock                   the platform's UTC wall clock: ClockDomain::REALTIME,
 //                           counting from 1970-01-01T00:00:00Z. A reference, never
 //                           owned; it must outlive the context.
-//   expected_audience       the name the consumer goes by. When it is set and the
-//                           assertion carries audiences, one of them must equal it.
-//                           When it is not set, audiences are not compared: a
-//                           consumer that shares an issuer with others should set it.
+//   expected_audience       the name the consumer goes by. When the assertion carries
+//                           audiences, one of them must equal it. Every consumer
+//                           should set it. When it is not set, an assertion that
+//                           carries audiences is refused, because nothing shows that
+//                           it was meant for this consumer.
 //   allow_missing_audience  whether an assertion without an audience is acceptable.
 //                           It is not, unless the consumer says so here.
+//   allow_any_audience      whether an assertion meant for any audience is acceptable
+//                           to a consumer that sets no expected_audience. It is not,
+//                           unless the consumer says so here. It has no effect when
+//                           expected_audience is set, and does not allow a missing
+//                           audience.
 //
 // There is no skew setting: allowed clock skew belongs to the verifier, so a caller
 // cannot widen it.
@@ -132,6 +138,7 @@ struct VerificationContext {
     const time::IClock& clock;
     std::optional<std::string> expected_audience{};
     bool allow_missing_audience{false};
+    bool allow_any_audience{false};
 };
 
 /// What evaluate_claims() found. No rejection means only that the structure, times and
@@ -155,6 +162,8 @@ struct ClaimsEvaluation {
 //                       with an expected audience               AUDIENCE_MISMATCH
 //                       without one                             INVALID
 //                     some carried, the expected one missing    AUDIENCE_MISMATCH
+//                     some carried, none expected, and the
+//                       context does not allow any audience     INVALID
 //
 // Expiry is exclusive: at exactly expires_at the assertion is expired. At exactly
 // not_before it is valid. `allowed_clock_skew` is the verifier's own configuration
