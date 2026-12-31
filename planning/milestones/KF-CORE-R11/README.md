@@ -18,7 +18,9 @@ DESIGN APPROVED, IMPLEMENTATION AUTHORIZED. kritva-program D-232 registered the 
 - `REQUIREMENTS_PROPOSAL.md` — proposed requirement IDs.
 - `TASK_MANIFEST.md` — proposed task order and estimates.
 
-Later packages (`R11_API_COMPATIBILITY_REVIEW.md`, `R11_SECURITY_REVIEW.md`, `R11_INTEGRATION_FREEZE.md`, `R11_RELEASE_GATE.md` and `tasks/`) are created when their gate is reached, as in KF-CORE-R10.
+- `R11_API_COMPATIBILITY_REVIEW.md` and `R11_SECURITY_REVIEW.md` — review records prepared for the reviewer; both await review.
+
+`R11_INTEGRATION_FREEZE.md` and `R11_RELEASE_GATE.md` are created when their gate is reached. The task evidence and security classifications are in `TASK_MANIFEST.md` instead of a `tasks/` directory.
 
 ## Architectural Position
 

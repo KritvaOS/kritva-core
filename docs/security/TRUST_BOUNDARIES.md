@@ -51,3 +51,30 @@ Kritva Core contracts (stable classification, compatibility policy)
 - The version rule selects a package by version only. It does not authenticate the artifact, its producer or its distribution channel; those are deployment decisions outside Core.
 - A compatibility, versioning or deprecation statement is not an authorization or authenticity statement, and a stable C++ API creates no wire, IPC or serialization boundary.
 - The absence of an ABI promise makes binary mixing unsupported; it does not create or remove a trust boundary.
+
+## Identity verifier boundary (KF-CORE-R11)
+
+```text
+Caller (another component, a service or an operator tool)
+        |
+        |  identity assertion (claims)  +  proof, carried by the binding
+        v
+Binding (owner of the transport)
+        |
+        v
+Identity verifier (implemented by the platform or the integrator, behind security::IIdentityVerifier)
+        |
+        |  verified principal   |  typed rejection   |  could not decide
+        v
+Consumer (for example Motion)
+        |
+        |  its own authorization decision
+        v
+Operation
+```
+
+- **Above the verifier nothing is trusted.** The assertion is a claim, whether or not it satisfies the schema.
+- **The verifier is the trust boundary.** A `Principal` is worth exactly as much as the verifier that created it. Which verifier is used is the integrator's deployment decision.
+- **Below the verifier identity is not permission.** The consumer decides what a principal may do, for the operation and the target at hand.
+- Core owns the shapes that cross these lines and the interface. The transport, the proof and the authorization are outside Core.
+- Everything runs in one process. The boundary is a contract between components, not isolation: hostile code in the same process is outside it.
