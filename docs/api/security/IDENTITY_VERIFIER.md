@@ -50,7 +50,8 @@ A caller has an identity only in the first row. The `bool` of the `Result` alone
 |---|---|---|
 | contains the expected one | yes | acceptable |
 | does not contain it | yes | `AUDIENCE_MISMATCH` |
-| any | no | acceptable: audiences are not compared |
+| some, and the context allows any | no | acceptable: audiences are not compared |
+| some, and the context does not allow any | no | `INVALID` |
 | none, and the context allows that | yes or no | acceptable |
 | none, and the context does not allow that | yes | `AUDIENCE_MISMATCH` |
 | none, and the context does not allow that | no | `INVALID` |
@@ -93,7 +94,7 @@ Classed `experimental` in `docs/compatibility/API_INVENTORY.md` until the KF-COR
 - **Treat "could not decide" as "not verified".** Never retry it into a success or fall back to trusting the assertion.
 - A `Principal` records a past check. It does not expire and does not notice a later revocation, so verify again where that matters.
 - The private constructor guards against mistakes. It does not protect against hostile code in the same process.
-- A consumer that shares an issuer with other consumers should set `expected_audience`. Without it, an assertion meant for another consumer is accepted.
+- Set `expected_audience` to the consumer's own name. Without it, an assertion that names audiences is refused, because it may be meant for another consumer. `allow_any_audience` gives that protection up: use it only where every consumer of the issuer may act on every assertion.
 
 ## 11. Examples
 

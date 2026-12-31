@@ -61,7 +61,11 @@ std::optional<VerificationRejection> check_audience(const IdentityAssertion& ass
         return VerificationRejection{context.expected_audience ? VerificationOutcome::AUDIENCE_MISMATCH : VerificationOutcome::INVALID,
                                      "the assertion carries no audience and the context does not allow that"};
     }
-    if (!context.expected_audience) return std::nullopt;
+    if (!context.expected_audience) {
+        if (context.allow_any_audience) return std::nullopt;
+        return VerificationRejection{VerificationOutcome::INVALID,
+                                     "the context names no expected audience and does not allow any audience"};
+    }
     const auto& carried = assertion.audience;
     if (std::find(carried.begin(), carried.end(), *context.expected_audience) != carried.end()) return std::nullopt;
     return VerificationRejection{VerificationOutcome::AUDIENCE_MISMATCH, "the expected audience is not among the assertion's audiences"};

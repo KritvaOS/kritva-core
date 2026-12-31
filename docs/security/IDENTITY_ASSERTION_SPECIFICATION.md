@@ -56,7 +56,7 @@ Example:
 
 ## 3. Verification
 
-A verifier takes the assertion, the proof and a context: the current UTC time, optionally the audience the consumer expects, and whether an assertion without an audience is acceptable (it is not, unless the consumer says so). It gives exactly one of three answers.
+A verifier takes the assertion, the proof and a context: the current UTC time, optionally the audience the consumer expects, whether an assertion without an audience is acceptable, and whether any audience is acceptable when the consumer names none (neither is, unless the consumer says so). It gives exactly one of three answers.
 
 1. **Verified:** a principal, made of the assertion's `issuer` and `subject` and a kind the verifier determined.
 2. **Rejected:** one of the outcomes below, and no principal.
@@ -69,10 +69,10 @@ A verifier takes the assertion, the proof and a context: the current UTC time, o
 | `EXPIRED` | The current time is at or after `expires_at`. |
 | `NOT_YET_VALID` | The current time is before `not_before`. |
 | `AUDIENCE_MISMATCH` | The consumer expects an audience and it is not among the assertion's audiences, or the assertion has none and that is not acceptable. |
-| `INVALID` | The assertion is well-formed but not acceptable to this verifier for another reason, which it states. This includes an assertion without an audience when none is acceptable and the consumer names no expected audience. |
+| `INVALID` | The assertion is well-formed but not acceptable to this verifier for another reason, which it states. This includes, for a consumer that names no expected audience, an assertion without an audience when that is not acceptable, and an assertion with audiences when not any audience is acceptable. |
 | `REVOKED` | The verifier's revocation source reports the assertion or its subject revoked. |
 
-- When the consumer names no expected audience, the assertion's audiences are not compared.
+- A consumer SHOULD name the audience it expects. When it names none, an assertion that carries audiences is refused, unless the consumer accepts any audience; then the audiences are not compared. Accepting any audience has no effect when the consumer names one, and does not accept a missing one.
 - A verifier MAY allow clock skew. It is the verifier's own configuration, applied to both ends: expired when `now - skew >= expires_at`, not yet valid when `now + skew < not_before`. A caller cannot set it.
 - `issued_at` decides nothing.
 - A malformed document is always `MALFORMED`. When several other outcomes apply, which one is reported is up to the verifier.
@@ -98,7 +98,7 @@ A binding maps a transport to this format. It is owned by the owner of that tran
 
 ## 7. Test vectors
 
-Each vector gives an assertion, a context, the state of a mock verifier and the expected answer. `assertion` is a JSON value; `assertion_text` is raw text, used where the point is lost once parsed. `schema_valid` says whether the schema alone accepts the document; it is `true` for some malformed documents, because of the three rules in section 2.
+Each vector gives an assertion, a context, the state of a mock verifier and the expected answer. `assertion` is a JSON value; `assertion_text` is raw text, used where the point is lost once parsed. `schema_valid` says whether the schema alone accepts the document; it is `true` for some malformed documents, because of the three rules in section 2. In a context, `allow_any_audience` is false when it is left out.
 
 The vectors show that an implementation agrees with this specification. They are not evidence of any authentication mechanism, and passing them does not make a verifier secure. Core's own tests run every vector against the C++ types (`tests/contract/identity_vectors_test.cpp`) and the schema (`scripts/audit/check_security_vectors.py`).
 

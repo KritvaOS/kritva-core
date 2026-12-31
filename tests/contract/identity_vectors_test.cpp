@@ -144,6 +144,7 @@ std::string run(const Json& vector) {
     VerificationContext request{clock};
     if (const Json* expected = context.find("expected_audience")) request.expected_audience = expected->text;
     request.allow_missing_audience = at(context, "allow_missing_audience").boolean;
+    if (const Json* any = context.find("allow_any_audience")) request.allow_any_audience = any->boolean;
     return describe(verifier.verify(*assertion, proof, request));
 }
 
