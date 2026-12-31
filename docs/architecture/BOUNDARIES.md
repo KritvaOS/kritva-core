@@ -32,6 +32,7 @@
 - Messaging contracts
 - Time abstractions
 - Context and platform contracts
+- The identity claim and verifier contracts (interface only)
 
 ## Core does not own
 
@@ -41,6 +42,7 @@
 - ROS 2/DDS
 - EtherCAT implementations
 - Hardware drivers
+- Authentication mechanisms, credentials, keys and authorization decisions
 - Sensor or motor algorithms
 - AI, perception, planning, and skills
 - Concrete Nexus or Edge platform implementations

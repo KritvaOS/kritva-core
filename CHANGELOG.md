@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **R11 security decisions and review records (KF-CORE-R11-004, KF-CORE-R11-005).** `docs/security/` gains the decisions
+  SD-R11-01 to SD-R11-11, the identity verifier boundary, the R11 threat notes and the R11 classification
+  (CORE-SEC-002), and `check_security_docs.py` audits them, with seven new self-test defects.
+  `R11_API_COMPATIBILITY_REVIEW.md` and `R11_SECURITY_REVIEW.md` are prepared for the reviewers and hold no verdict. No
+  header, source or behavior changes.
 - **R11 specification, JSON Schema and test vectors (KF-CORE-R11-002, KF-CORE-R11-003).** For consumers that do not use
   the C++ headers, `docs/security/IDENTITY_ASSERTION_SPECIFICATION.md` defines the JSON form of the identity assertion,
   the outcomes and the verification rules (format 0.1.0), with a Draft 2020-12 schema and 81 positive and negative

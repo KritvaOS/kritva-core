@@ -31,3 +31,19 @@ Recorded at R10-008 (see `planning/milestones/KF-CORE-R10/R10_SECURITY_REVIEW.md
 - **SD-R10-05** No signing, provenance, secure-transport, key-management or credential mechanism is introduced in Core 1.0; each requires a separate architecture decision.
 - **SD-R10-06** The absence of an ABI promise (`docs/compatibility/ABI_POLICY.md`) makes mixing binaries unsupported and unverified; it is a compatibility statement, not a security boundary.
 - **SD-R10-07** A stable C++ API is not a wire, IPC or serialization contract. Nothing in Core 1.x implies a stable or authenticated representation across a process, network or persistence boundary.
+
+## R11 platform security contract decisions
+
+Recorded for KF-CORE-R11 (design approved in kritva-program D-253; classification **SECURITY IMPACT: ARCHITECTURE REVIEW REQUIRED**; requirement `CORE-SEC-002`). They take effect as reviewed decisions when the R11 Security Architecture Review passes (`planning/milestones/KF-CORE-R11/R11_SECURITY_REVIEW.md`). R11 is the separate architecture decision that SD-R09-07 and SD-R10-05 require, for an interface only. Both stay in force for every mechanism.
+
+- **SD-R11-01** Core defines the identity contract and supplies no mechanism. Verification belongs to a verifier that the platform or the integrator implements; Core ships none (`docs/api/security/IDENTITY_VERIFIER.md`).
+- **SD-R11-02** An identity assertion is a set of claims, never a credential and never evidence. A document that is valid against the schema, or an `IdentityAssertion` that passes `validate()`, is not trusted (`docs/security/IDENTITY_ASSERTION_SPECIFICATION.md`).
+- **SD-R11-03** The proof travels beside the assertion and the binding hands it to the verifier. Core never reads, copies, stores or logs it, and no reason or error message may contain it.
+- **SD-R11-04** Only a verifier implementation creates a `Principal`. The private constructor guards against mistakes. It is not a defence against hostile code in the same process, because Core provides no process isolation.
+- **SD-R11-05** A rejection never carries a principal, and a verifier that could not decide returns an error. Consumers treat both as "not verified".
+- **SD-R11-06** Time is judged on one reading of the UTC clock in the verification context. Expiry is exclusive. Clock skew is the verifier's own configuration, which it declares, and a caller cannot widen it.
+- **SD-R11-07** An assertion without an audience is refused unless the consumer accepts that explicitly. Audiences are compared only when the consumer names the one it expects, so a consumer that shares an issuer with others must name it.
+- **SD-R11-08** `REVOKED` states only what the verifier's declared source reported at that moment, within its declared freshness. Core promises no instant or universal revocation, and a `Principal` does not notice a later one.
+- **SD-R11-09** A verified identity is not an authorized one, and a permission identifier grants nothing. Core still infers no authorization (SD-R09-05); each consumer decides.
+- **SD-R11-10** The verifier is a service of its own. It is not reached through `IPlatformAdapter`, `PlatformContext` or the Runtime, and Core adds no thread, cache, retry or background work around it.
+- **SD-R11-11** The JSON form is a separate, versioned contract. A stable C++ API still implies no wire format (SD-R10-07). Passing the test vectors is no evidence of any authentication mechanism.

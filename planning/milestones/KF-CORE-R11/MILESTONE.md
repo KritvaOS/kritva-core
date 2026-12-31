@@ -33,7 +33,7 @@ R1.0 (`kritva-core-r1.0`, 1.0.0) is the baseline. Its compatibility, versioning,
 - An identity-assertion envelope: the claims a caller presents, in a shape Core defines and does not interpret beyond validation.
 - A verifier platform-service interface, adapter-owned, with typed verification outcomes.
 - A permission-identifier type (syntax only; meanings belong to consumers).
-- An optional scope syntax, validated separately from authorization (Design Consult Q10).
+- An optional scope syntax, validated separately from authorization (Design Consult Q10). Decided at Scope Confirmation: not in this version, see `R11_SCOPE_CONFIRMATION.md`.
 - A language-neutral, versioned representation of the envelope and outcomes, with a normative JSON encoding and positive and negative test vectors.
 - API documentation, API inventory, API-surface snapshot, compatibility classification and requirements traceability for the additions.
 - A security architecture review classified `SECURITY IMPACT: ARCHITECTURE REVIEW REQUIRED`, new SD-R11 decisions and threat-model updates.
