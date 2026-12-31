@@ -1,6 +1,6 @@
-# KF-CORE-R11 — Task Manifest (proposed)
+# KF-CORE-R11 — Task Manifest
 
-Proposed only. Tasks are created after the Owner approves the design record and the acceptance criteria, and their order is confirmed at Scope Confirmation.
+The Owner approved the design record and the acceptance criteria on 2026-12-31 (kritva-program D-253). `R11_SCOPE_CONFIRMATION.md` confirms the order and maps the tasks to pull requests.
 
 | Task | Title | Est. | Dependency | Gate |
 |---|---|---:|---|---|

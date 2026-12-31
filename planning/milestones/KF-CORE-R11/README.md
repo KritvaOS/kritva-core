@@ -6,18 +6,19 @@
 
 ## State
 
-DESIGN PHASE — PROPOSED. kritva-program D-232 registers the program row `PROPOSED-NEW-CORE-004` and authorizes the design phase only. Nothing in this package authorizes a header, source file, test, schema or release. Implementation starts only after the Owner approves the design record (`R11_DESIGN_CONSULT.md`) and the proposed acceptance criteria (`R11_ACCEPTANCE_CRITERIA.md`) in a separate decision.
+DESIGN APPROVED, IMPLEMENTATION AUTHORIZED. kritva-program D-232 registered the program row `PROPOSED-NEW-CORE-004` and the design phase. The Owner approved the design record (`R11_DESIGN_CONSULT.md`) and the acceptance criteria (`R11_ACCEPTANCE_CRITERIA.md`) in kritva-program D-253 and gave the separate go-ahead to build on 2026-12-31. `R11_SCOPE_CONFIRMATION.md` states what is built and in what order. Nothing here authorizes a release, a tag or a consumer change.
 
 ## Package Contents
 
 - `MILESTONE.md` — objective, scope, exclusions, gates and release target.
-- `R11_DESIGN_CONSULT.md` — the design record: architecture questions and proposed decisions, with the questions left for the Security Owner.
+- `R11_DESIGN_CONSULT.md` — the approved design record: architecture questions and decisions.
 - `R11_SECURITY_ARCHITECTURE.md` — security classification, trust boundaries and threats to assess.
-- `R11_ACCEPTANCE_CRITERIA.md` — proposed acceptance criteria and the R11 exit conditions.
+- `R11_SCOPE_CONFIRMATION.md` — confirmed scope, the open scope-syntax question and the implementation order.
+- `R11_ACCEPTANCE_CRITERIA.md` — approved acceptance criteria and the R11 exit conditions.
 - `REQUIREMENTS_PROPOSAL.md` — proposed requirement IDs.
 - `TASK_MANIFEST.md` — proposed task order and estimates.
 
-Later packages (`R11_SCOPE_CONFIRMATION.md`, `R11_API_COMPATIBILITY_REVIEW.md`, `R11_SECURITY_REVIEW.md`, `R11_INTEGRATION_FREEZE.md`, `R11_RELEASE_GATE.md` and `tasks/`) are created when their gate is reached, as in KF-CORE-R10.
+Later packages (`R11_API_COMPATIBILITY_REVIEW.md`, `R11_SECURITY_REVIEW.md`, `R11_INTEGRATION_FREEZE.md`, `R11_RELEASE_GATE.md` and `tasks/`) are created when their gate is reached, as in KF-CORE-R10.
 
 ## Architectural Position
 

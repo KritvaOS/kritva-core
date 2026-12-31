@@ -2,9 +2,9 @@
 
 ## Status
 
-DESIGN PHASE — PROPOSED (kritva-program D-232). Not approved, not scoped, not implemented.
+DESIGN APPROVED (kritva-program D-253, 2026-12-31); implementation authorized by the Owner on 2026-12-31. Scope: `R11_SCOPE_CONFIRMATION.md`. Not implemented, not released.
 
-### Direction note — 2026-12-23
+### Direction note — 2026-12-23 (history; superseded on 2026-12-31 by the approval and go-ahead above)
 
 Recorded from the Owner instruction of 2026-12-22 (17:20 UTC), audit finding KCI-X-04. The Owner's words: "Continue identity/authorization R11 as design phase only, with Motion first consumer."
 
