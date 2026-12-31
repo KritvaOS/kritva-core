@@ -197,6 +197,8 @@ namespace type_properties {
     KRITVA_COMPAT_TRAITS(runtime::RuntimeManager, 1, 0, 0, 0, 0, 0);
     KRITVA_COMPAT_TRAITS(platform::PlatformContext, 1, 1, 1, 1, 1, 0);
     KRITVA_COMPAT_TRAITS(platform::PlatformRequirements, 1, 1, 1, 1, 0, 0);
+    KRITVA_COMPAT_TRAITS(security::PermissionId, 0, 1, 1, 1, 0, 0);
+    KRITVA_COMPAT_TRAITS(security::IdentityAssertion, 1, 1, 1, 1, 0, 1);
     KRITVA_COMPAT_TRAITS(platform::ServiceRequirement, 1, 1, 1, 1, 1, 1);
     KRITVA_COMPAT_TRAITS(platform::CapabilityRequirement, 1, 1, 1, 1, 1, 1);
     KRITVA_COMPAT_TRAITS(platform::PlatformInfo, 1, 1, 1, 1, 0, 1);

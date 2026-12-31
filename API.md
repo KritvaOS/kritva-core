@@ -32,6 +32,7 @@ kritva/core/
 ├── messaging/{message.hpp,topic.hpp}
 ├── time/{clock.hpp,timer.hpp}
 ├── platform/{scheduler.hpp,clock.hpp,watchdog.hpp}
+├── security/{identity_assertion.hpp,permission_id.hpp}
 └── core.hpp
 ```
 
@@ -288,7 +289,7 @@ Configuration is **isolated from the Runtime lifecycle, `Status` and `Health`**:
 
 ## 52. Core 1.x Compatibility Contract (R1.0)
 
-(CORE-COMPAT-001..003; normative text in `docs/compatibility/API_INVENTORY.md` and `docs/compatibility/COMPATIBILITY_POLICY.md`; no production type, signature or behavior change.) Every installed public header is inventoried and classified: 47 are `stable`, and the two messaging headers (`messaging/message.hpp`, `messaging/topic.hpp`) are `experimental` (provisional until the slice transport decision, inventory decision D-INV-7); the compatibility policy applies to stable items only. **Source** and **semantic** compatibility are independent dimensions. The contract of a stable item is stated, in decreasing precedence, by its header contract text, its owning `docs/api` page and its requirement row; behavior no source states is not promised. Each kind of change is classified `Compatible`, `Review-required` or `Incompatible` (the most severe class applies where several match). Signature-preserving changes of documented behavior, of enumerator values, of ownership, lifetime or thread-safety guarantees, of error codes, of lifecycle legality and of the call contract of client-implemented interfaces are compatibility events. Compatibility is not a security guarantee.
+(CORE-COMPAT-001..003; normative text in `docs/compatibility/API_INVENTORY.md` and `docs/compatibility/COMPATIBILITY_POLICY.md`; no production type, signature or behavior change.) Every installed public header is inventoried and classified: 47 are `stable`, the two messaging headers (`messaging/message.hpp`, `messaging/topic.hpp`) are `experimental` (provisional until the slice transport decision, inventory decision D-INV-7), and the headers under `security/` are `experimental` until the KF-CORE-R11 API / Compatibility Review (D-INV-8); the compatibility policy applies to stable items only. **Source** and **semantic** compatibility are independent dimensions. The contract of a stable item is stated, in decreasing precedence, by its header contract text, its owning `docs/api` page and its requirement row; behavior no source states is not promised. Each kind of change is classified `Compatible`, `Review-required` or `Incompatible` (the most severe class applies where several match). Signature-preserving changes of documented behavior, of enumerator values, of ownership, lifetime or thread-safety guarantees, of error codes, of lifecycle legality and of the call contract of client-implemented interfaces are compatibility events. Compatibility is not a security guarantee.
 
 ## 53. ABI Posture, Versioning, Evolution and Deprecation (R1.0)
 
@@ -301,3 +302,7 @@ Configuration is **isolated from the Runtime lifecycle, `Status` and `Health`**:
 ## 55. Security and Release Documentation (R1.0)
 
 (CORE-SEC-001, CORE-REL-001.) The compatibility, package and release boundaries are assessed without introducing a security mechanism (`docs/security/`, decisions SD-R10-01..07, classification **SECURITY IMPACT: DOCUMENTATION ONLY**). The release documentation, requirements traceability and compatibility evidence are kept synchronized by the repository checks run by `make check`: traceability, API documentation, API inventory, compatibility policy, API surface and security documentation audits. Maintained API pages now also cover `ERROR_CODES`, `COMPONENT`, `PLATFORM_ADAPTER` and `RUNTIME`; the five remaining stub pages and the headers without a page are header-contract-authoritative (`docs/compatibility/API_INVENTORY.md`, D-INV-6).
+
+## 56. Identity Claim and Permission Name (KF-CORE-R11)
+
+(CORE-SECIF-002, CORE-SECIF-006; normative text in `security/identity_assertion.hpp` and `security/permission_id.hpp`.) `security::IdentityAssertion` is the shape of the claims a caller presents about who it is. `validate()` checks the structure only: a well-formed assertion is not trusted, is not a credential and holds no proof. `security::PermissionId` is a permission name of 1 to 128 characters from `A-Z a-z 0-9 . _ : -`; having one grants nothing. Core adds no authentication mechanism and makes no authorization decision. Maintained pages: `docs/api/security/IDENTITY_ASSERTION.md`, `docs/api/security/PERMISSION_ID.md`.

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **R11 identity claim and permission name (KF-CORE-R11-001, part 1).** Two new public headers under
+  `include/kritva/core/security/`, both `experimental`: `identity_assertion.hpp` defines `security::IdentityAssertion`,
+  the claims a caller presents about who it is, with a structural `validate()` (CORE-SECIF-002), and `permission_id.hpp`
+  defines `security::PermissionId`, a checked permission name (CORE-SECIF-006). A well-formed claim is not trusted and
+  carries no proof, and a permission name grants nothing. No existing declaration changes and no dependency is added;
+  the umbrella header includes both. Compatible MINOR addition under `docs/compatibility/VERSIONING_POLICY.md`
+  section 3. `check_api_inventory.py --self-test` no longer hard-codes the number of headers.
 - **R11 records follow the preview versioning (KCI-X-04).** The KF-CORE-R11 planning records named the release
   `1.1.0` and `kritva-core-r1.1`, which section 2A of `docs/compatibility/VERSIONING_POLICY.md` (Owner decision of
   2026-12-24) rules out while Core is in its preview line. `MILESTONE.md`, `R11_DESIGN_CONSULT.md` (Q14) and

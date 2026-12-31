@@ -155,7 +155,7 @@ def self_test(root):
     hdr = "capability/capability.hpp"
     cases = [
         ("a missing inventory", lambda t: os.remove(os.path.join(t, inv)), "is missing"),
-        ("an installed header absent from the inventory", lambda t: (_drop_row(t, hdr), _edit(t, inv, r"Total public headers: 49", "Total public headers: 48")), "is not listed in the inventory"),
+        ("an installed header absent from the inventory", lambda t: _drop_row(t, hdr), "is not listed in the inventory"),
         ("a duplicated header", lambda t: _edit(t, inv, r"^(\| `capability/capability_id.hpp` .*)$", r"\1\n\1"), "more than once"),
         ("a listed header that does not exist", lambda t: _edit(t, inv, "`capability/capability_id.hpp`", "`capability/no_such.hpp`"), "does not exist"),
         ("an invalid stability class", lambda t: _edit(t, inv, r"(`capability/capability_id.hpp` \| capability \| )stable", r"\1mature"), "invalid stability"),
@@ -170,8 +170,8 @@ def self_test(root):
         ("a Thr flag on a header that never mentions threads", lambda t: _edit(t, inv, r"(`capability/capability_id.hpp` \| capability \| stable \| - \| )-", r"\1Y"), "does not mention threads"),
         ("a class other than stable without the header's stability comment", lambda t: _edit(t, inv, r"(`capability/capability_id.hpp` \| capability \| )stable", r"\1experimental"), "stability comment says 'stable'"),
         ("a header stability comment the inventory does not match", lambda t: _edit(t, os.path.join("include", "kritva", "core", "capability", "capability_id.hpp"), r"^#pragma once", "// Stability: experimental\n#pragma once"), "stability comment says 'experimental'"),
-        ("a stated total that is wrong", lambda t: _edit(t, inv, r"Total public headers: 49", "Total public headers: 50"), "stated total"),
-        ("a missing total", lambda t: _edit(t, inv, r"\*\*Total public headers: 49\*\*", "total"), "does not state"),
+        ("a stated total that is wrong", lambda t: _edit(t, inv, r"Total public headers: \d+", "Total public headers: 0"), "stated total"),
+        ("a missing total", lambda t: _edit(t, inv, r"\*\*Total public headers: \d+\*\*", "total"), "does not state"),
     ]
     failures = 0
     for label, mutate, expected in cases:
