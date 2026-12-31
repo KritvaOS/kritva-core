@@ -317,5 +317,17 @@ int main() {
     if (!impossible.add_capability(CapabilityId{101}, platform::Requirement::REQUIRED)) return 92;
     const auto unmet = platform::check_required(impossible, provider_context);
     if (unmet || unmet.error().code != ErrorCode::UNSUPPORTED) return 93;
+
+    // Identity claim and permission name (KF-CORE-R11) through the installed headers and library.
+    security::IdentityAssertion claim;
+    claim.issuer = "https://issuer.example";
+    claim.subject = "consumer";
+    claim.issued_at = Timestamp{1, ClockDomain::REALTIME};
+    claim.expires_at = Timestamp{2, ClockDomain::REALTIME};
+    claim.assertion_id = "install-1";
+    if (!claim.validate()) return 94;
+    claim.expires_at = claim.issued_at;
+    if (claim.validate()) return 95;
+    if (!security::PermissionId::parse("motion.command.submit") || security::PermissionId::parse("motion command")) return 96;
     return 0;
 }

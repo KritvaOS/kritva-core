@@ -301,6 +301,29 @@ kritva::core::runtime::RuntimeManager :: Result<void> start() override
 kritva::core::runtime::RuntimeManager :: Result<void> stop() override
 kritva::core::runtime::RuntimeManager :: Result<void> shutdown() override
 kritva::core::runtime::RuntimeManager :: [[nodiscard]] LifecycleState state() const noexcept override
+@@ security/identity_assertion.hpp
+kritva::core::security :: inline constexpr Version identity_assertion_format_version {0, 1, 0}
+kritva::core::security :: inline constexpr std::size_t max_identity_name_length = 255
+kritva::core::security :: inline constexpr std::size_t max_assertion_id_length = 128
+kritva::core::security :: inline constexpr std::size_t max_audience_count = 16
+kritva::core::security :: struct IdentityAssertion
+kritva::core::security::IdentityAssertion :: Version format_version {identity_assertion_format_version}
+kritva::core::security::IdentityAssertion :: std::string issuer
+kritva::core::security::IdentityAssertion :: std::string subject
+kritva::core::security::IdentityAssertion :: std::vector<std::string> audience
+kritva::core::security::IdentityAssertion :: Timestamp issued_at {}
+kritva::core::security::IdentityAssertion :: std::optional<Timestamp> not_before
+kritva::core::security::IdentityAssertion :: Timestamp expires_at {}
+kritva::core::security::IdentityAssertion :: std::string assertion_id
+kritva::core::security::IdentityAssertion :: [[nodiscard]] Result<void> validate() const
+@@ security/permission_id.hpp
+kritva::core::security :: class PermissionId
+kritva::core::security::PermissionId :: static constexpr std::size_t max_length = 128
+kritva::core::security::PermissionId :: [[nodiscard]] static Result<PermissionId> parse(std::string_view text)
+kritva::core::security::PermissionId :: PermissionId(const PermissionId&) = default
+kritva::core::security::PermissionId :: PermissionId& operator=(const PermissionId&) = default
+kritva::core::security::PermissionId :: ~PermissionId() = default
+kritva::core::security::PermissionId :: [[nodiscard]] const std::string& value() const noexcept
 @@ statistics/counter.hpp
 kritva::core :: class Counter
 kritva::core::Counter :: using value_type = std::uint64_t

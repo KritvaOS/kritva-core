@@ -66,3 +66,5 @@
 #include "platform/adapter.hpp"
 #include "platform/context.hpp"
 #include "platform/requirements.hpp"
+#include "security/permission_id.hpp"
+#include "security/identity_assertion.hpp"
