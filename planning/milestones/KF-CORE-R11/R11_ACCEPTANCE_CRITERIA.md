@@ -1,8 +1,8 @@
-# KF-CORE-R11 — Proposed Acceptance Criteria and Exit Conditions
+# KF-CORE-R11 — Acceptance Criteria and Exit Conditions
 
 ## Status
 
-PROPOSED — awaiting Owner approval together with `R11_DESIGN_CONSULT.md` (kritva-program decision). Criteria are fixed before any implementation, as kritva-program D-232 requires. Once approved they change only through a new approved version.
+**APPROVED** by the Owner on 2026-12-31 together with `R11_DESIGN_CONSULT.md` (kritva-program D-253). The criteria were fixed before any implementation, as kritva-program D-232 requires, and change only through a new approved version. AC-R11-01 is met by D-253; AC-R11-02 to AC-R11-13 are open.
 
 ## Milestone Acceptance Criteria
 
