@@ -100,6 +100,12 @@ lifecycle_test.cpp
 
 `scripts/audit/check_security_docs.py` (`make check`, CTests `kritva_core_security_docs_audit` and `kritva_core_security_docs_audit_self_test`) checks that the four security documents exist, that the SD-R10 decisions are unique, contiguous and referenced by the threat model, that the architecture document and `planning/milestones/KF-CORE-R10/R10_SECURITY_REVIEW.md` record the R1.0 classification, and that every accepted R1.0 task record carries exactly one valid `SECURITY IMPACT` classification (CORE-SEC-001). It validates that the classification is recorded consistently, never whether the engineering judgment is right. The self-test injects ten deliberate defects.
 
+## 9f. Security Contract Tests and Vectors (KF-CORE-R11)
+
+`tests/unit/permission_id_test.cpp`, `identity_assertion_test.cpp`, `verification_test.cpp` and `identity_verifier_test.cpp` test the security contract types. `tests/security/reference_verifier.hpp` is a test-only verifier that compares bytes; it is not a security mechanism.
+
+`tests/security/vectors/identity-assertion-vectors.json` holds the language-neutral test vectors of `docs/security/IDENTITY_ASSERTION_SPECIFICATION.md` (CORE-SECIF-007). Two checks keep the specification's data and the C++ types in step. `tests/contract/identity_vectors_test.cpp` decodes every vector with a test-only JSON reader, runs it through the C++ contract, requires a vector for every outcome, every principal kind and the operational failure, and compares the schema's names, limits and version with the headers. `scripts/audit/check_security_vectors.py` (`make security-vectors-check`, in `make preflight` and the `status-report` workflow) requires the schema to be valid Draft 2020-12 and to accept or reject each vector as the vector says.
+
 ## 10. Completion Criteria
 
 A feature is complete only after requirement coverage, API documentation, implementation, relevant tests, successful build/test, and final diff review.

@@ -480,6 +480,12 @@ if(KRITVA_CORE_BUILD_TESTS)
     target_link_libraries(kritva_core_identity_verifier_test PRIVATE kritva_core)
     add_test(NAME kritva_core_identity_verifier COMMAND kritva_core_identity_verifier_test)
 
+    #Add Test: tests/contract/identity_vectors_test.cpp (the JSON vectors and schema against the C++ security contract)
+    add_executable(kritva_core_identity_vectors_test tests/contract/identity_vectors_test.cpp)
+    target_link_libraries(kritva_core_identity_vectors_test PRIVATE kritva_core)
+    target_compile_definitions(kritva_core_identity_vectors_test PRIVATE KRITVA_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+    add_test(NAME kritva_core_identity_vectors COMMAND kritva_core_identity_vectors_test)
+
     #Add Test: tests/install (install the library and build a consumer against it)
     add_test(NAME kritva_core_install_consumer
         COMMAND ${CMAKE_COMMAND}
