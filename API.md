@@ -32,7 +32,7 @@ kritva/core/
 ├── messaging/{message.hpp,topic.hpp}
 ├── time/{clock.hpp,timer.hpp}
 ├── platform/{scheduler.hpp,clock.hpp,watchdog.hpp}
-├── security/{identity_assertion.hpp,permission_id.hpp}
+├── security/{identity_assertion.hpp,permission_id.hpp,principal.hpp,verification.hpp,identity_verifier.hpp}
 └── core.hpp
 ```
 
@@ -306,3 +306,7 @@ Configuration is **isolated from the Runtime lifecycle, `Status` and `Health`**:
 ## 56. Identity Claim and Permission Name (KF-CORE-R11)
 
 (CORE-SECIF-002, CORE-SECIF-006; normative text in `security/identity_assertion.hpp` and `security/permission_id.hpp`.) `security::IdentityAssertion` is the shape of the claims a caller presents about who it is. `validate()` checks the structure only: a well-formed assertion is not trusted, is not a credential and holds no proof. `security::PermissionId` is a permission name of 1 to 128 characters from `A-Z a-z 0-9 . _ : -`; having one grants nothing. Core adds no authentication mechanism and makes no authorization decision. Maintained pages: `docs/api/security/IDENTITY_ASSERTION.md`, `docs/api/security/PERMISSION_ID.md`.
+
+## 57. Identity Verifier and Principal (KF-CORE-R11)
+
+(CORE-SECIF-001, CORE-SECIF-003..005; normative text in `security/principal.hpp`, `security/verification.hpp` and `security/identity_verifier.hpp`.) `security::IIdentityVerifier` is a platform service that the integrator implements and owns; Core provides none. `verify()` takes an assertion, the proof beside it and a context (UTC clock, expected audience), and gives exactly one of three answers: a verified `Principal`, a typed rejection (`MALFORMED`, `UNAUTHENTICATED`, `EXPIRED`, `NOT_YET_VALID`, `AUDIENCE_MISMATCH`, `INVALID`, `REVOKED`), or an `Error` when the verifier could not decide, which is never a success. Only a verifier can create a `Principal`, and a rejection never carries one. `evaluate_claims()` holds the shared time and audience rules. A verified identity is not an authorized one: Core makes no authorization decision. `IPlatformAdapter`, `PlatformContext` and `ErrorCode` are unchanged. Maintained page: `docs/api/security/IDENTITY_VERIFIER.md`.

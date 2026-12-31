@@ -68,3 +68,6 @@
 #include "platform/requirements.hpp"
 #include "security/permission_id.hpp"
 #include "security/identity_assertion.hpp"
+#include "security/principal.hpp"
+#include "security/verification.hpp"
+#include "security/identity_verifier.hpp"

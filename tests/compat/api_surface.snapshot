@@ -316,6 +316,18 @@ kritva::core::security::IdentityAssertion :: std::optional<Timestamp> not_before
 kritva::core::security::IdentityAssertion :: Timestamp expires_at {}
 kritva::core::security::IdentityAssertion :: std::string assertion_id
 kritva::core::security::IdentityAssertion :: [[nodiscard]] Result<void> validate() const
+@@ security/identity_verifier.hpp
+kritva::core::security :: struct RevocationDeclaration
+kritva::core::security::RevocationDeclaration :: std::string source
+kritva::core::security::RevocationDeclaration :: Duration freshness_bound
+kritva::core::security :: struct VerifierDeclaration
+kritva::core::security::VerifierDeclaration :: Duration allowed_clock_skew {}
+kritva::core::security::VerifierDeclaration :: std::optional<RevocationDeclaration> revocation {}
+kritva::core::security :: class IIdentityVerifier
+kritva::core::security::IIdentityVerifier :: virtual ~IIdentityVerifier() = default
+kritva::core::security::IIdentityVerifier :: [[nodiscard]] virtual Result<VerificationResult> verify(const IdentityAssertion& assertion, std::span<const std::byte> proof, const VerificationContext& context) = 0
+kritva::core::security::IIdentityVerifier :: [[nodiscard]] virtual VerifierDeclaration declaration() const = 0
+kritva::core::security::IIdentityVerifier :: [[nodiscard]] static Result<Principal> establish(const IdentityAssertion& assertion, PrincipalKind kind)
 @@ security/permission_id.hpp
 kritva::core::security :: class PermissionId
 kritva::core::security::PermissionId :: static constexpr std::size_t max_length = 128
@@ -324,6 +336,36 @@ kritva::core::security::PermissionId :: PermissionId(const PermissionId&) = defa
 kritva::core::security::PermissionId :: PermissionId& operator=(const PermissionId&) = default
 kritva::core::security::PermissionId :: ~PermissionId() = default
 kritva::core::security::PermissionId :: [[nodiscard]] const std::string& value() const noexcept
+@@ security/principal.hpp
+kritva::core::security :: class IIdentityVerifier
+kritva::core::security :: enum class PrincipalKind : std::uint8_t { SERVICE = 1, OPERATOR = 2, DEVICE = 3, }
+kritva::core::security :: class Principal
+kritva::core::security::Principal :: Principal(const Principal&) = default
+kritva::core::security::Principal :: Principal& operator=(const Principal&) = default
+kritva::core::security::Principal :: ~Principal() = default
+kritva::core::security::Principal :: [[nodiscard]] const std::string& issuer() const noexcept
+kritva::core::security::Principal :: [[nodiscard]] const std::string& subject() const noexcept
+kritva::core::security::Principal :: [[nodiscard]] PrincipalKind kind() const noexcept
+@@ security/verification.hpp
+kritva::core::security :: enum class VerificationOutcome : std::uint8_t { MALFORMED = 1, UNAUTHENTICATED = 2, EXPIRED = 3, NOT_YET_VALID = 4, AUDIENCE_MISMATCH = 5, INVALID = 6, REVOKED = 7, }
+kritva::core::security :: struct VerificationRejection
+kritva::core::security::VerificationRejection :: VerificationOutcome outcome {VerificationOutcome::INVALID}
+kritva::core::security::VerificationRejection :: std::string reason {}
+kritva::core::security :: class [[nodiscard]] VerificationResult
+kritva::core::security::VerificationResult :: static VerificationResult verified(const Principal& principal, Timestamp evaluated_at)
+kritva::core::security::VerificationResult :: static VerificationResult rejected(VerificationRejection rejection, Timestamp evaluated_at)
+kritva::core::security::VerificationResult :: [[nodiscard]] bool is_verified() const noexcept
+kritva::core::security::VerificationResult :: [[nodiscard]] const Principal& principal() const& noexcept
+kritva::core::security::VerificationResult :: [[nodiscard]] const VerificationRejection& rejection() const& noexcept
+kritva::core::security::VerificationResult :: [[nodiscard]] Timestamp evaluated_at() const noexcept
+kritva::core::security :: struct VerificationContext
+kritva::core::security::VerificationContext :: const time::IClock& clock
+kritva::core::security::VerificationContext :: std::optional<std::string> expected_audience {}
+kritva::core::security::VerificationContext :: bool allow_missing_audience {false}
+kritva::core::security :: struct ClaimsEvaluation
+kritva::core::security::ClaimsEvaluation :: Timestamp evaluated_at {}
+kritva::core::security::ClaimsEvaluation :: std::optional<VerificationRejection> rejection {}
+kritva::core::security :: [[nodiscard]] Result<ClaimsEvaluation> evaluate_claims(const IdentityAssertion& assertion, const VerificationContext& context, Duration allowed_clock_skew = Duration{})
 @@ statistics/counter.hpp
 kritva::core :: class Counter
 kritva::core::Counter :: using value_type = std::uint64_t

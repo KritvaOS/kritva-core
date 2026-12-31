@@ -35,7 +35,9 @@ add_library(kritva_core
     src/dependency_graph.cpp
     src/runtime_manager.cpp
     src/identity_assertion.cpp
+    src/identity_verifier.cpp
     src/permission_id.cpp
+    src/verification.cpp
 )
 
 target_compile_features(kritva_core PUBLIC cxx_std_20)
@@ -467,6 +469,16 @@ if(KRITVA_CORE_BUILD_TESTS)
     add_executable(kritva_core_identity_assertion_test tests/unit/identity_assertion_test.cpp)
     target_link_libraries(kritva_core_identity_assertion_test PRIVATE kritva_core)
     add_test(NAME kritva_core_identity_assertion COMMAND kritva_core_identity_assertion_test)
+
+    #Add Test: tests/unit/verification_test.cpp
+    add_executable(kritva_core_verification_test tests/unit/verification_test.cpp)
+    target_link_libraries(kritva_core_verification_test PRIVATE kritva_core)
+    add_test(NAME kritva_core_verification COMMAND kritva_core_verification_test)
+
+    #Add Test: tests/unit/identity_verifier_test.cpp (with the test-only verifier in tests/security/)
+    add_executable(kritva_core_identity_verifier_test tests/unit/identity_verifier_test.cpp)
+    target_link_libraries(kritva_core_identity_verifier_test PRIVATE kritva_core)
+    add_test(NAME kritva_core_identity_verifier COMMAND kritva_core_identity_verifier_test)
 
     #Add Test: tests/install (install the library and build a consumer against it)
     add_test(NAME kritva_core_install_consumer
